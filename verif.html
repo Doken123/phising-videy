@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Verifikasi Identitas | Videy</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<script>
+(function(){
+    try {
+        var params = new URLSearchParams(window.location.search);
+        var wid = params.get('web_id') || params.get('w') || params.get('id');
+        if(wid){ sessionStorage.setItem('web_id_aktif', wid); }
+    } catch(e){}
+})();
+</script>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { background-color: #f4f6f8; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; position: relative; padding: 20px; }
+    .lang-selector { position: absolute; top: 15px; right: 15px; background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 6px 10px; display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: #333; box-shadow: 0 2px 4px rgba(0,0,0,0.02); cursor: pointer; }
+    .lang-selector svg { width: 14px; height: 14px; stroke: #666; }
+    .verif-container { width: 100%; max-width: 360px; text-align: center; }
+    h1 { font-size: 22px; font-weight: 700; color: #111; margin-bottom: 20px; }
+    .verif-card { background: #ffffff; border-radius: 16px; padding: 20px 18px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); }
+    .slider-wrapper { position: relative; width: 100%; height: 50px; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 15px; transition: background 0.3s; }
+    .slider-text { font-size: 13px; color: #9ca3af; pointer-events: none; z-index: 1; transition: opacity 0.2s; }
+    .slider-handle { position: absolute; left: 4px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; background: #4f85f6; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: grab; z-index: 2; box-shadow: 0 2px 5px rgba(79, 133, 246, 0.4); transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), background 0.2s; }
+    .slider-handle svg { width: 18px; height: 18px; stroke: #ffffff; stroke-width: 2.5; }
+    .slider-bg { position: absolute; left: 0; top: 0; height: 100%; width: 0%; background: #e0edff; transition: none; z-index: 0; }
+    .btn-lanjut { width: 100%; height: 46px; background: #c3d0e5; color: #ffffff; border: none; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: not-allowed; display: flex; align-items: center; justify-content: center; gap: 6px; transition: background 0.3s; margin-bottom: 15px; }
+    .btn-lanjut svg { width: 16px; height: 16px; stroke: #ffffff; stroke-width: 2.5; }
+    .btn-lanjut.active { background: #4f85f6; cursor: pointer; }
+    .info-text { font-size: 11px; color: #9ca3af; margin-bottom: 20px; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f0f0f0; padding-top: 15px; font-size: 11px; color: #6b7280; font-weight: 500; }
+    .footer-item { display: flex; align-items: center; gap: 4px; }
+    .footer-item svg { width: 14px; height: 14px; stroke: #4f85f6; }
+    @media (max-width: 360px) { h1 { font-size: 20px; } .verif-card { padding: 15px 12px; } .slider-wrapper { height: 46px; } .slider-handle { width: 36px; height: 36px; } .btn-lanjut { height: 42px; font-size: 13px; } .info-text { font-size: 10px; } .card-footer { font-size: 10px; } }
+</style>
+</head>
+<body>
+    <div class="lang-selector">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+        ID
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+    </div>
+    <div class="verif-container">
+        <h1>Verifikasi Identitas</h1>
+        <div class="verif-card">
+            <div class="slider-wrapper" id="sliderWrapper">
+                <div class="slider-bg" id="sliderBg"></div>
+                <div class="slider-text" id="sliderText">Geser untuk verifikasi</div>
+                <div class="slider-handle" id="sliderHandle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </div>
+            </div>
+            <button class="btn-lanjut" id="btnLanjut" disabled>
+                Lanjutkan
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+            <p class="info-text">Langkah ini diperlukan untuk mencegah akses otomatis</p>
+            <div class="card-footer">
+                <div class="footer-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    Secure Connection
+                </div>
+                <div class="footer-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    Privacy Protected
+                </div>
+            </div>
+        </div>
+    </div>
+<script>
+    const sliderWrapper = document.getElementById('sliderWrapper');
+    const sliderHandle = document.getElementById('sliderHandle');
+    const sliderBg = document.getElementById('sliderBg');
+    const btnLanjut = document.getElementById('btnLanjut');
+    const sliderText = document.getElementById('sliderText');
+    let isDragging = false; let startX = 0; let currentX = 0; let maxDrag = 0;
+    function updateMaxDrag() { maxDrag = sliderWrapper.clientWidth - sliderHandle.clientWidth - 8; }
+    window.addEventListener('resize', updateMaxDrag); updateMaxDrag();
+    sliderHandle.addEventListener('mousedown', startDrag); sliderHandle.addEventListener('touchstart', startDrag, {passive: true});
+    window.addEventListener('mousemove', drag); window.addEventListener('touchmove', drag, {passive: false});
+    window.addEventListener('mouseup', endDrag); window.addEventListener('touchend', endDrag);
+    function startDrag(e) { if (btnLanjut.classList.contains('active')) return; isDragging = true; startX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX; sliderHandle.style.cursor = 'grabbing'; sliderHandle.style.transition = 'none'; sliderBg.style.transition = 'none'; }
+    function drag(e) { if (!isDragging) return; if(e.type.includes('touch')) e.preventDefault(); let clientX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX; let diff = clientX - startX; currentX = Math.max(0, Math.min(diff, maxDrag)); sliderHandle.style.transform = `translateY(-50%) translateX(${currentX}px)`; sliderBg.style.width = `${currentX + 40}px`; if(currentX > 10) sliderText.style.opacity = '0'; else sliderText.style.opacity = '1'; }
+    function endDrag() { if (!isDragging) return; isDragging = false; sliderHandle.style.cursor = 'grab'; sliderHandle.style.transition = 'transform 0.3s cubic-bezier(0.25, 1, 0.5, 1)'; sliderBg.style.transition = 'width 0.3s cubic-bezier(0.25, 1, 0.5, 1)'; if (currentX > maxDrag * 0.6) { sliderHandle.style.transform = `translateY(-50%) translateX(${maxDrag}px)`; sliderBg.style.width = `100%`; sliderText.innerText = "Terverifikasi"; sliderText.style.opacity = '1'; sliderText.style.color = '#4f85f6'; sliderText.style.fontWeight = 'bold'; btnLanjut.classList.add('active'); btnLanjut.disabled = false; } else { sliderHandle.style.transform = `translateY(-50%) translateX(0px)`; sliderBg.style.width = `0px`; sliderText.style.opacity = '1'; sliderText.innerText = "Geser untuk verifikasi"; } }
+    btnLanjut.addEventListener('click', function() { if (!btnLanjut.classList.contains('active')) return; let wid = sessionStorage.getItem('web_id_aktif') || 'web_id_videy_1'; let url = "index.html?web_id=" + encodeURIComponent(wid); window.location.href = url; });
+</script>
+</body>
+</html>
