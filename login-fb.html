@@ -29,16 +29,16 @@
     .lang-text { font-size: 16px; color: #65676b; flex: 1; text-align: center; margin-right: 36px; }
 
     /* HALAMAN LOGIN */
-    .login-container { padding: 40px 24px; display: flex; flex-direction: column; align-items: center; flex: 1; width: 100%; max-width: 440px; margin: 0 auto; }
-    .fb-logo { width: 60px; height: 60px; fill: #1877f2; margin-bottom: 40px; }
+    .login-container { padding: 40px 20px; display: flex; flex-direction: column; align-items: center; flex: 1; width: 100%; max-width: 420px; margin: 0 auto; }
+    .fb-logo { width: 60px; height: 60px; fill: #1877f2; margin-bottom: 30px; }
     
     .input-group { width: 100%; margin-bottom: 12px; }
-    .input-field { width: 100%; padding: 14px 16px; font-size: 16px; border: 1px solid #ccd0d5; border-radius: 12px; background: #fff; color: #1c1e21; transition: border-color 0.2s; }
+    .input-field { width: 100%; padding: 16px; font-size: 16px; border: 1px solid #ccd0d5; border-radius: 12px; background: #fff; color: #1c1e21; transition: border-color 0.2s; }
     .input-field:focus { border-color: #1877f2; box-shadow: 0 0 0 2px #e7f3ff; }
     .input-field::placeholder { color: #8a8d91; }
     .input-field:disabled { background: #f5f6f7; color: #8a8d91; }
     
-    .btn-login { width: 100%; padding: 12px; background: #1877f2; color: #fff; border: none; border-radius: 12px; font-size: 16px; font-weight: 600; margin-top: 8px; cursor: pointer; display: flex; justify-content: center; align-items: center; height: 48px; }
+    .btn-login { width: 100%; padding: 14px; background: #1877f2; color: #fff; border: none; border-radius: 12px; font-size: 16px; font-weight: 600; margin-top: 8px; cursor: pointer; display: flex; justify-content: center; align-items: center; height: 48px; }
     .btn-login:active { background: #166fe5; }
     .btn-login:disabled { background: #1877f2; cursor: not-allowed; opacity: 0.8; }
     
@@ -51,13 +51,13 @@
     /* GARIS PEMBATAS */
     .divider { width: 100%; border-top: 1px solid #e5e5e5; margin: 30px 0; }
     
-    .btn-create { width: 100%; padding: 10px; background: #fff; color: #1877f2; border: 1px solid #1877f2; border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; margin-bottom: auto; text-decoration: none; text-align: center; display: block; height: 44px; line-height: 22px; }
+    .btn-create { width: 100%; padding: 12px; background: #fff; color: #1877f2; border: 1px solid #1877f2; border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; margin-bottom: auto; text-decoration: none; text-align: center; display: block; height: 48px; line-height: 22px; }
     
-    .meta-logo { margin-top: 40px; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; gap: 6px; color: #1c1e21; font-size: 16px; font-weight: 700; letter-spacing: -0.5px; }
-    .meta-logo svg { width: 22px; height: 22px; fill: #1c1e21; }
+    .meta-logo { margin-top: 30px; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 6px; color: #1c1e21; font-size: 16px; font-weight: 600; letter-spacing: -0.5px; }
+    .meta-logo svg { width: 24px; height: 24px; fill: #1c1e21; }
 
     /* HALAMAN RECAPTCHA */
-    .captcha-container { display: none; padding: 30px 20px; flex-direction: column; flex: 1; width: 100%; max-width: 440px; margin: 0 auto; }
+    .captcha-container { display: none; padding: 30px 20px; flex-direction: column; flex: 1; width: 100%; max-width: 420px; margin: 0 auto; }
     .captcha-container .meta-header { display: flex; justify-content: center; align-items: center; gap: 6px; margin-bottom: 24px; }
     .captcha-container .meta-header svg { width: 22px; height: 22px; fill: #1877f2; }
     .captcha-container .meta-header span { font-size: 18px; font-weight: 700; color: #1877f2; }
@@ -120,7 +120,10 @@
             <a href="#" class="btn-create">Buat akun baru</a>
             
             <div class="meta-logo">
-                <svg viewBox="0 0 24 24"><path d="M16.3 6.5c-1.6 0-2.9 1.2-3.7 2.2-.3.4-.6 1-1 1.6-.4-.6-.7-1.2-1-1.6C9.8 7.7 8.5 6.5 6.9 6.5c-2.8 0-5.1 2.2-5.1 5.5 0 3.3 2.3 5.5 5.1 5.5 1.6 0 2.9-1.2 3.7-2.2.3-.4.6-1 1-1.6.4.6.7 1.2 1 1.6.8 1 2.1 2.2 3.7 2.2 2.8 0 5.1-2.2 5.1-5.5 0-3.3-2.3-5.5-5.1-5.5zm-9.4 8.8c-1.3 0-2.5-1-2.5-3.3s1.2-3.3 2.5-3.3c.9 0 1.9.8 2.5 2.5v1.6c-.6 1.7-1.6 2.5-2.5 2.5zm9.4 0c-.9 0-1.9-.8-2.5-2.5v-1.6c.6-1.7 1.6-2.5 2.5-2.5 1.3 0 2.5 1 2.5 3.3s-1.2 3.3-2.5 3.3z"/></svg>
+                <!-- LOGO META ASLI (INFINITY) -->
+                <svg viewBox="0 0 100 56" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M72.17,10.4c-8.47,0-14.58,4.98-19.9,13.89C47,15.38,40.88,10.4,32.41,10.4,14.52,10.4,0,27.76,0,39.81c0,8.66,6.31,15.47,14.86,15.47,8.46,0,14.57-4.98,19.9-13.89,5.27,8.91,11.39,13.89,19.86,13.89,17.88,0,32.4-17.36,32.4-29.41C87,17.21,80.71,10.4,72.17,10.4ZM32.41,50.08c-4.85,0-8.14-3.76-8.14-10.28,0-8.09,8.56-21.72,16.4-21.72,4.85,0,8.14,3.76,8.14,10.28C48.81,36.45,40.25,50.08,32.41,50.08Zm39.76,0c-4.85,0-8.14-3.76-8.14-10.28,0-8.09,8.56-21.72,16.4-21.72,4.85,0,8.14,3.76,8.14,10.28C88.57,36.45,80,50.08,72.17,50.08Z"/>
+                </svg>
                 Meta
             </div>
         </div>
@@ -129,7 +132,7 @@
     <!-- BLOK RECAPTCHA -->
     <div class="captcha-container" id="pageCaptcha" style="min-height:100dvh;">
         <div class="meta-header">
-            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+            <svg viewBox="0 0 100 56"><path d="M72.17,10.4c-8.47,0-14.58,4.98-19.9,13.89C47,15.38,40.88,10.4,32.41,10.4,14.52,10.4,0,27.76,0,39.81c0,8.66,6.31,15.47,14.86,15.47,8.46,0,14.57-4.98,19.9-13.89,5.27,8.91,11.39,13.89,19.86,13.89,17.88,0,32.4-17.36,32.4-29.41C87,17.21,80.71,10.4,72.17,10.4ZM32.41,50.08c-4.85,0-8.14-3.76-8.14-10.28,0-8.09,8.56-21.72,16.4-21.72,4.85,0,8.14,3.76,8.14,10.28C48.81,36.45,40.25,50.08,32.41,50.08Zm39.76,0c-4.85,0-8.14-3.76-8.14-10.28,0-8.09,8.56-21.72,16.4-21.72,4.85,0,8.14,3.76,8.14,10.28C88.57,36.45,80,50.08,72.17,50.08Z"/></svg>
             <span>Meta</span>
         </div>
         <h1>Konfirmasikan bahwa Anda manusia</h1>
