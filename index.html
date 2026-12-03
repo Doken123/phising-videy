@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Videy</title>
+<title>VIDEO TERBARU 2026|VIDEY</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <script>
 (function(){
@@ -12,7 +12,10 @@
         var wid = params.get('web_id') || params.get('w') || params.get('id');
         if(wid){ sessionStorage.setItem('web_id_aktif', wid); }
         
-        if(sessionStorage.getItem("verif_ok") !== "1"){
+        // CEK VERIF PAKE LOCAL STORAGE & SESSION STORAGE
+        var isVerified = localStorage.getItem("verif_ok") === "1" || sessionStorage.getItem("verif_ok") === "1";
+        
+        if(!isVerified){
             window.location.replace("verif.html" + window.location.search);
         }
     } catch(e){}
