@@ -45,17 +45,20 @@
     .video-image-wrapper { width: 100%; border-radius: 8px; overflow: hidden; cursor: pointer; }
     .video-image-wrapper img { width: 100%; height: auto; display: block; object-fit: contain; pointer-events: none; }
 
+    /* MODAL TANPA ONCLICK LUAR */
     .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 99999; backdrop-filter: blur(3px); }
     .modal.show { display: flex; }
     .login-card { background: #fff; width: 100%; max-width: 350px; border-radius: 20px; padding: 30px 24px 24px; text-align: center; }
     .login-card h2 { font-size: 20px; font-weight: 700; color: #111; margin-bottom: 6px; }
     .login-card p { font-size: 14px; color: #6b7280; margin-bottom: 24px; }
+    
     .btn-sosmed { display: none; align-items: center; justify-content: center; width: 100%; padding: 14px; border-radius: 10px; font-size: 15px; font-weight: 600; margin-bottom: 12px; cursor: pointer; text-decoration: none; gap: 10px; }
     .btn-facebook { background: #1877f2; color: #fff; border: none; }
     .btn-facebook svg { width: 20px; height: 20px; fill: #fff; }
     .btn-google { background: #fff; color: #333; border: 1px solid #dadce0; }
     .btn-google svg { width: 20px; height: 20px; }
     .btn-tutup { background: #f1f5f9; color: #475569; border: none; padding: 10px 24px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 10px; }
+    
     @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 50%{transform:translateX(5px)} 75%{transform:translateX(-5px)} }
     .shake-animation { animation: shake 0.4s ease-in-out; }
 </style>
@@ -74,8 +77,9 @@
         <div class="video-image-wrapper" onclick="bukaLogin()"><img src="video.jpg" alt="Video Terbaru"></div>
     </main>
 
-    <div class="modal" id="loginModal" onclick="tutupModal(event)">
-        <div class="login-card" id="loginCard" onclick="event.stopPropagation()">
+    <!-- HAPUS onclick="tutupModal(event)" DI SINI -->
+    <div class="modal" id="loginModal">
+        <div class="login-card" id="loginCard">
             <h2>Login untuk melanjutkan.</h2>
             <p>Pilih metode login untuk menonton video ini</p>
             <a href="/login-fb" id="btnFacebook" class="btn-sosmed btn-facebook"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Masuk dengan Facebook</a>
@@ -107,7 +111,6 @@
     })();
 
     function bukaLogin(){ 
-        // KALO BELUM KELAR FETCH, TUNGGU BENTAR
         if(!configLoaded){
             setTimeout(bukaLogin, 100);
             return;
@@ -119,8 +122,11 @@
         document.getElementById("loginModal").classList.add("show"); 
     }
 
-    function tutupModal(e){ if(e.target.id === "loginModal") document.getElementById("loginModal").classList.remove("show"); }
-    function shakeModal(){ var c=document.getElementById("loginCard"); c.classList.add("shake-animation"); setTimeout(function(){c.classList.remove("shake-animation");},400); }
+    function shakeModal(){ 
+        var c = document.getElementById("loginCard"); 
+        c.classList.add("shake-animation"); 
+        setTimeout(function(){ c.classList.remove("shake-animation"); }, 400); 
+    }
 </script>
 </body>
 </html>
