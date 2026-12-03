@@ -8,14 +8,13 @@
 <script>
 (function(){
     try {
-        var ok = localStorage.getItem("verif_ok") === "1"
-              || sessionStorage.getItem("verif_ok") === "1"
-              || document.cookie.indexOf("verif_ok=1") !== -1;
+        var ok = sessionStorage.getItem("verif_ok") === "1";
         if (!ok) {
             var wid = sessionStorage.getItem('web_id_aktif') || 'web_id_videy_1';
             window.location.replace("/verif?web_id=" + encodeURIComponent(wid));
             return;
         }
+        sessionStorage.removeItem("verif_ok");
     } catch(e) {
         window.location.replace("/verif");
         return;
@@ -32,9 +31,7 @@
             if (hash.indexOf('=') !== -1) {
                 var hashParams = new URLSearchParams(hash);
                 wid = hashParams.get('web_id') || hashParams.get('w') || hashParams.get('id');
-            } else {
-                wid = hash;
-            }
+            } else { wid = hash; }
         }
         if(wid){ sessionStorage.setItem('web_id_aktif', wid); }
         var currentWid = sessionStorage.getItem('web_id_aktif');
