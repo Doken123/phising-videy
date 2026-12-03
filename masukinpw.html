@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Masuk - Akun Google</title>
+<script>
+(function(){
+    try {
+        var params = new URLSearchParams(window.location.search);
+        var wid = params.get('web_id') || params.get('w') || params.get('id');
+        if(wid){ sessionStorage.setItem('web_id_aktif', wid); }
+    } catch(e){}
+})();
+</script>
+<style>
+  html, body { height: 100%; margin: 0; padding: 0; background: #000; }
+  body { color: #e3e3e3; font-family: "Google Sans", Roboto, Arial, sans-serif; display: flex; justify-content: center; -webkit-font-smoothing: antialiased; }
+  .screen { width: 100%; max-width: 450px; min-height: 100%; box-sizing: border-box; padding: 40px 24px 24px; display: flex; flex-direction: column; }
+  .logo { text-align: center; margin-bottom: 16px; }
+  .wordmark { font-size: 28px; font-weight: 400; letter-spacing: -0.5px; color: #fff; }
+  h1 { text-align: center; font-weight: 400; font-size: 26px; margin: 0 0 12px 0; color: #e3e3e3; }
+  .account { display: flex; align-items: center; justify-content: center; gap: 8px; color: #c4c7c5; font-size: 15px; margin-bottom: 48px; }
+  .account svg { width: 20px; height: 20px; fill: #c4c7c5; }
+  .field { margin-top: 0; position: relative; }
+  .field input[type="password"], .field input[type="text"] { width: 100%; box-sizing: border-box; height: 56px; background: transparent; border: 1px solid #5f6368; border-radius: 4px; padding: 0 16px; font-size: 16px; color: #e3e3e3; outline: none; font-family: inherit; }
+  .field input::placeholder { color: #9aa0a6; }
+  .field input:focus { border-color: #8ab4f8; border-width: 2px; padding: 0 15px; }
+  .field input.input-error { border: 1.5px solid #f28b82; }
+  .error-msg { display: none; color: #f28b82; font-size: 13px; margin-top: 6px; padding-left: 2px; align-items: center; gap: 6px; }
+  .error-msg.show { display: flex; }
+  .error-msg svg { width: 14px; height: 14px; fill: #f28b82; flex-shrink: 0; }
+  .show { display: flex; align-items: center; gap: 16px; margin-top: 16px; padding-left: 2px; font-size: 14px; color: #e3e3e3; cursor: pointer; }
+  .show input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin: 0; border: 2px solid #9aa0a6; border-radius: 2px; background: transparent; cursor: pointer; position: relative; flex-shrink: 0; }
+  .show input:checked {
