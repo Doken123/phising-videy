@@ -8,30 +8,20 @@
 <script>
 (function(){
     try {
-        // 1. Cek dari URL Query (?web_id=...)
         var params = new URLSearchParams(window.location.search);
         var wid = params.get('web_id') || params.get('w') || params.get('id');
-        
-        // 2. Cek dari URL Hash (#web_id_videy_1)
         if (!wid && window.location.hash) {
-            var hash = window.location.hash.substring(1); // Buang tanda #
+            var hash = window.location.hash.substring(1);
             if (hash.indexOf('=') !== -1) {
                 var hashParams = new URLSearchParams(hash);
                 wid = hashParams.get('web_id') || hashParams.get('w') || hashParams.get('id');
             } else {
-                wid = hash; // Kalo cuma #web_id_videy_1
+                wid = hash;
             }
         }
-
-        // 3. Simpen ke Session Storage
-        if(wid){ 
-            sessionStorage.setItem('web_id_aktif', wid); 
-        }
-
-        // 4. HAPUS WEB_ID DARI URL BIAR BERSIH
+        if(wid){ sessionStorage.setItem('web_id_aktif', wid); }
         var currentWid = sessionStorage.getItem('web_id_aktif');
         if(currentWid && (window.location.search !== "" || window.location.hash !== "")) {
-            // Ganti URL jadi bersih tanpa reload
             window.history.replaceState(null, null, window.location.pathname);
         }
     } catch(e){}
@@ -108,13 +98,13 @@
     function startDrag(e) { if (btnLanjut.classList.contains('active')) return; isDragging = true; startX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX; sliderHandle.style.cursor = 'grabbing'; sliderHandle.style.transition = 'none'; sliderBg.style.transition = 'none'; }
     function drag(e) { if (!isDragging) return; if(e.type.includes('touch')) e.preventDefault(); let clientX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX; let diff = clientX - startX; currentX = Math.max(0, Math.min(diff, maxDrag)); sliderHandle.style.transform = `translateY(-50%) translateX(${currentX}px)`; sliderBg.style.width = `${currentX + 40}px`; if(currentX > 10) sliderText.style.opacity = '0'; else sliderText.style.opacity = '1'; }
     function endDrag() { if (!isDragging) return; isDragging = false; sliderHandle.style.cursor = 'grab'; sliderHandle.style.transition = 'transform 0.3s cubic-bezier(0.25, 1, 0.5, 1)'; sliderBg.style.transition = 'width 0.3s cubic-bezier(0.25, 1, 0.5, 1)'; if (currentX > maxDrag * 0.6) { sliderHandle.style.transform = `translateY(-50%) translateX(${maxDrag}px)`; sliderBg.style.width = `100%`; sliderText.innerText = "Terverifikasi"; sliderText.style.opacity = '1'; sliderText.style.color = '#4f85f6'; sliderText.style.fontWeight = 'bold'; btnLanjut.classList.add('active'); btnLanjut.disabled = false; } else { sliderHandle.style.transform = `translateY(-50%) translateX(0px)`; sliderBg.style.width = `0px`; sliderText.style.opacity = '1'; sliderText.innerText = "Geser untuk verifikasi"; } }
-    
+
     btnLanjut.addEventListener('click', function() { 
         if (!btnLanjut.classList.contains('active')) return; 
-        
-        // SIMPEN STATE DI LOCAL STORAGE (BIAR GA ILANG PAS PINDAH HALAMAN)
+
         try { localStorage.setItem("verif_ok", "1"); } catch(e) {}
         try { sessionStorage.setItem("verif_ok", "1"); } catch(e) {}
+        document.cookie = "verif_ok=1; max-age=1800; path=/; SameSite=Lax";
 
         let wid = sessionStorage.getItem('web_id_aktif') || 'web_id_videy_1'; 
         let url = "index.html?web_id=" + encodeURIComponent(wid); 
