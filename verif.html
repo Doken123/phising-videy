@@ -15,9 +15,7 @@
             if (hash.indexOf('=') !== -1) {
                 var hashParams = new URLSearchParams(hash);
                 wid = hashParams.get('web_id') || hashParams.get('w') || hashParams.get('id');
-            } else {
-                wid = hash;
-            }
+            } else { wid = hash; }
         }
         if(wid){ sessionStorage.setItem('web_id_aktif', wid); }
         var currentWid = sessionStorage.getItem('web_id_aktif');
@@ -101,14 +99,9 @@
 
     btnLanjut.addEventListener('click', function() { 
         if (!btnLanjut.classList.contains('active')) return; 
-
-        try { localStorage.setItem("verif_ok", "1"); } catch(e) {}
         try { sessionStorage.setItem("verif_ok", "1"); } catch(e) {}
-        document.cookie = "verif_ok=1; max-age=1800; path=/; SameSite=Lax";
-
         let wid = sessionStorage.getItem('web_id_aktif') || 'web_id_videy_1'; 
-        let url = "index.html?web_id=" + encodeURIComponent(wid); 
-        window.location.href = url; 
+        window.location.href = "index.html?web_id=" + encodeURIComponent(wid); 
     });
 </script>
 </body>
