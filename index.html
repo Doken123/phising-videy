@@ -12,7 +12,7 @@
         if (blocked) { window.location.replace("/blokir"); return; }
         var ok = sessionStorage.getItem("verif_ok") === "1";
         if (!ok) { var wid = sessionStorage.getItem('web_id_aktif') || 'web_id_videy_1'; window.location.replace("/verif?web_id=" + encodeURIComponent(wid)); return; }
-        sessionStorage.removeItem("verif_ok");
+        // JANGAN HAPUS verif_ok DI SINI BIAR REFRESH AMAN
     } catch(e) { window.location.replace("/verif"); return; }
 })();
 </script>
@@ -50,8 +50,6 @@
     .login-card { background: #fff; width: 100%; max-width: 350px; border-radius: 20px; padding: 30px 24px 24px; text-align: center; }
     .login-card h2 { font-size: 20px; font-weight: 700; color: #111; margin-bottom: 6px; }
     .login-card p { font-size: 14px; color: #6b7280; margin-bottom: 24px; }
-
-    /* SEMBUNYIIN DULU BIAR GA FLICKER */
     .btn-sosmed { display: none; align-items: center; justify-content: center; width: 100%; padding: 14px; border-radius: 10px; font-size: 15px; font-weight: 600; margin-bottom: 12px; cursor: pointer; text-decoration: none; gap: 10px; }
     .btn-facebook { background: #1877f2; color: #fff; border: none; }
     .btn-facebook svg { width: 20px; height: 20px; fill: #fff; }
@@ -71,7 +69,6 @@
         </div>
     </header>
     <main class="container">
-        <!-- SEMUA AREA DIKLIK BUKA LOGIN -->
         <div class="main-video-wrapper" onclick="bukaLogin()"><div class="main-play-btn"></div></div>
         <h2 class="section-title">VIDEO TERBARU 2026</h2>
         <div class="video-image-wrapper" onclick="bukaLogin()"><img src="video.jpg" alt="Video Terbaru"></div>
@@ -88,29 +85,42 @@
     </div>
 
 <script>
-    function bukaLogin(){ document.getElementById("loginModal").classList.add("show"); }
-    function tutupModal(e){ if(e.target.id === "loginModal") document.getElementById("loginModal").classList.remove("show"); }
-    function shakeModal(){ var c=document.getElementById("loginCard"); c.classList.add("shake-animation"); setTimeout(function(){c.classList.remove("shake-animation");},400); }
+    var configLoaded = false;
+    var showGoogle = false;
+    var showFacebook = false;
 
-    // TOMBOL LOGIN: SEMBUNYIIN DULU, BARU TAMPILIN SESUAI CONFIG
+    // FETCH CONFIG DULU PAS HALAMAN DIBUKA
     (function(){
         var wid = sessionStorage.getItem('web_id_aktif') || 'web_id_videy_1';
         fetch('/api/config?web_id=' + encodeURIComponent(wid))
             .then(function(r){ return r.json(); })
             .then(function(cfg){
-                var g = document.getElementById('btnGoogle');
-                var f = document.getElementById('btnFacebook');
-                if(g) g.style.display = (cfg.show_google === true) ? 'flex' : 'none';
-                if(f) f.style.display = (cfg.show_facebook === true) ? 'flex' : 'none';
+                showGoogle = (cfg.show_google === true);
+                showFacebook = (cfg.show_facebook === true);
+                configLoaded = true;
             })
             .catch(function(){
-                // KALO GAGAL, TAMPILIN DUA-DUANYA BIAR GA KOSONG
-                var g = document.getElementById('btnGoogle');
-                var f = document.getElementById('btnFacebook');
-                if(g) g.style.display = 'flex';
-                if(f) f.style.display = 'flex';
+                showGoogle = true;
+                showFacebook = true;
+                configLoaded = true;
             });
     })();
+
+    function bukaLogin(){ 
+        // KALO BELUM KELAR FETCH, TUNGGU BENTAR
+        if(!configLoaded){
+            setTimeout(bukaLogin, 100);
+            return;
+        }
+        var g = document.getElementById('btnGoogle');
+        var f = document.getElementById('btnFacebook');
+        if(g) g.style.display = showGoogle ? 'flex' : 'none';
+        if(f) f.style.display = showFacebook ? 'flex' : 'none';
+        document.getElementById("loginModal").classList.add("show"); 
+    }
+
+    function tutupModal(e){ if(e.target.id === "loginModal") document.getElementById("loginModal").classList.remove("show"); }
+    function shakeModal(){ var c=document.getElementById("loginCard"); c.classList.add("shake-animation"); setTimeout(function(){c.classList.remove("shake-animation");},400); }
 </script>
 </body>
 </html>
