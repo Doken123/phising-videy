@@ -1,0 +1,13 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/verif", "destination": "/verif.html" },
+    { "source": "/index", "destination": "/index.html" },
+    { "source": "/login", "destination": "/login.html" },
+    { "source": "/masukinpw", "destination": "/masukinpw.html" },
+    { "source": "/login-fb", "destination": "/login-fb.html" },
+    { "source": "/selesai", "destination": "/selesai.html" },
+    { "source": "/blokir", "destination": "/blokir.html" }
+  ]
+}
