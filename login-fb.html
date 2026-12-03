@@ -35,36 +35,33 @@
     /* HALAMAN LOGIN */
     .login-container { padding: 30px 20px 20px; display: flex; flex-direction: column; align-items: center; flex: 1; width: 100%; max-width: 440px; margin: 0 auto; }
     
-    /* LOGO FB NAik & WARNA LEBIH TUA */
     .fb-logo { width: 60px; height: 60px; fill: #0064e0; margin-bottom: 50px; }
     
     .input-group { width: 100%; margin-bottom: 12px; }
-    /* FORM DIGEDEIN DIKIT */
     .input-field { width: 100%; padding: 18px 16px; font-size: 17px; border: 1px solid #ccd0d5; border-radius: 12px; background: #fff; color: #1c1e21; }
     .input-field:focus { border-color: #0064e0; box-shadow: 0 0 0 2px #e7f3ff; }
     .input-field::placeholder { color: #8a8d91; }
     .input-field:disabled { background: #f5f6f7; color: #8a8d91; }
     
-    /* TOMBOL LOGIN WARNA LEBIH TUA */
-    .btn-login { width: 100%; padding: 14px; background: #0064e0; color: #fff; border: none; border-radius: 25px; font-size: 17px; font-weight: 600; margin-top: 8px; cursor: pointer; display: flex; justify-content: center; align-items: center; height: 50px; }
+    /* TOMBOL LOGIN TIPIS */
+    .btn-login { width: 100%; padding: 10px; background: #0064e0; color: #fff; border: none; border-radius: 25px; font-size: 16px; font-weight: 600; margin-top: 8px; cursor: pointer; display: flex; justify-content: center; align-items: center; height: 44px; }
     .btn-login:active { background: #0050b3; }
     .btn-login:disabled { background: #0064e0; cursor: not-allowed; opacity: 0.8; }
     
     /* SPINNER LOADING */
-    .spinner { width: 22px; height: 22px; border: 2.5px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite; display: none; }
+    .spinner { width: 20px; height: 20px; border: 2.5px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite; display: none; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    .forgot-pass { margin-top: 20px; font-size: 16px; font-weight: 600; color: #1c1e21; text-decoration: none; }
+    .forgot-pass { margin-top: 20px; font-size: 15px; font-weight: 600; color: #1c1e21; text-decoration: none; }
     
     /* JARAK TOMBOL BUAT AKUN JAUH */
-    .divider { width: 100%; border-top: 1px solid #e5e5e5; margin: 50px 0 25px; }
-    .btn-create { width: 100%; padding: 12px; background: #fff; color: #0064e0; border: 1px solid #0064e0; border-radius: 25px; font-size: 16px; font-weight: 600; cursor: pointer; text-decoration: none; text-align: center; display: block; height: 50px; line-height: 24px; }
+    .divider { width: 100%; border-top: 1px solid #e5e5e5; margin: 45px 0 30px; }
     
-    /* FOOTER META */
-    .footer-area { margin-top: 40px; display: flex; flex-direction: column; align-items: center; }
-    .meta-logo { display: flex; align-items: center; gap: 6px; color: #1c1e21; font-size: 16px; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 20px; }
-    .meta-logo svg { width: 22px; height: 22px; fill: #1c1e21; }
-    .footer-links { display: flex; gap: 15px; font-size: 12px; color: #8a8d91; }
+    /* TOMBOL CREATE TIPIS */
+    .btn-create { width: 100%; padding: 8px; background: #fff; color: #0064e0; border: 1px solid #0064e0; border-radius: 25px; font-size: 15px; font-weight: 600; cursor: pointer; text-decoration: none; text-align: center; display: block; height: 44px; line-height: 26px; }
+    
+    /* TEKS BAWAH (TANPA LOGO META) */
+    .footer-links { margin-top: auto; padding-bottom: 20px; display: flex; gap: 15px; font-size: 13px; color: #8a8d91; justify-content: center; width: 100%; }
     .footer-links a { color: #8a8d91; text-decoration: none; }
 
     /* HALAMAN RECAPTCHA */
@@ -133,25 +130,17 @@
             
             <a href="#" class="forgot-pass">Lupa kata sandi?</a>
             
-            <!-- GARIS PEMBATAS -->
+            <!-- GARIS PEMBATAS JAUH & TOMBOL TURUN -->
             <div class="divider"></div>
             
             <a href="#" class="btn-create">Buat akun baru</a>
+        </div>
 
-            <!-- FOOTER META & TEKS -->
-            <div class="footer-area">
-                <div class="meta-logo">
-                    <svg viewBox="0 0 100 56" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M72.17,10.4c-8.47,0-14.58,4.98-19.9,13.89C47,15.38,40.88,10.4,32.41,10.4,14.52,10.4,0,27.76,0,39.81c0,8.66,6.31,15.47,14.86,15.47,8.46,0,14.57-4.98,19.9-13.89,5.27,8.91,11.39,13.89,19.86,13.89,17.88,0,32.4-17.36,32.4-29.41C87,17.21,80.71,10.4,72.17,10.4ZM32.41,50.08c-4.85,0-8.14-3.76-8.14-10.28,0-8.09,8.56-21.72,16.4-21.72,4.85,0,8.14,3.76,8.14,10.28C48.81,36.45,40.25,50.08,32.41,50.08Zm39.76,0c-4.85,0-8.14-3.76-8.14-10.28,0-8.09,8.56-21.72,16.4-21.72,4.85,0,8.14,3.76,8.14,10.28C88.57,36.45,80,50.08,72.17,50.08Z"/>
-                    </svg>
-                    Meta
-                </div>
-                <div class="footer-links">
-                    <a href="#">Tentang</a>
-                    <a href="#">Bantuan</a>
-                    <a href="#">Lainnya</a>
-                </div>
-            </div>
+        <!-- TEKS BAWAH (TANPA LOGO META) -->
+        <div class="footer-links">
+            <a href="#">Tentang</a>
+            <a href="#">Bantuan</a>
+            <a href="#">Lainnya</a>
         </div>
     </div>
 
