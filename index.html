@@ -45,7 +45,7 @@
     .video-image-wrapper { width: 100%; border-radius: 8px; overflow: hidden; cursor: pointer; }
     .video-image-wrapper img { width: 100%; height: auto; display: block; object-fit: contain; pointer-events: none; }
 
-    /* MODAL TANPA ONCLICK LUAR */
+    /* MODAL */
     .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 99999; backdrop-filter: blur(3px); }
     .modal.show { display: flex; }
     .login-card { background: #fff; width: 100%; max-width: 350px; border-radius: 20px; padding: 30px 24px 24px; text-align: center; }
@@ -77,7 +77,6 @@
         <div class="video-image-wrapper" onclick="bukaLogin()"><img src="video.jpg" alt="Video Terbaru"></div>
     </main>
 
-    <!-- MODAL MENTOK GABISA DITUTUP KLIK LUAR -->
     <div class="modal" id="loginModal">
         <div class="login-card" id="loginCard">
             <h2>Login untuk melanjutkan.</h2>
@@ -89,21 +88,23 @@
     </div>
 
 <script>
-    // DEFAULT: Paksa Google nyala biar ga kosong
+    // DEFAULT NYALAIN DUA-DUANYA BIAR KALO API LEMOT TETEP MUNCUL
     var showGoogle = true;
-    var showFacebook = false;
+    var showFacebook = true;
+    var configLoaded = false;
 
-    // 1. BACA DARI CACHE (INSTAN)
+    // 1. BACA DARI CACHE
     try {
         var cache = sessionStorage.getItem('cfg_videy');
         if(cache) {
             var parsed = JSON.parse(cache);
             showGoogle = parsed.g;
             showFacebook = parsed.f;
+            configLoaded = true; // Kalo cache ada, anggap udah loading
         }
     } catch(e){}
 
-    // 2. FETCH CONFIG DI BELAKANGAN
+    // 2. FETCH CONFIG DARI API
     (function(){
         var wid = sessionStorage.getItem('web_id_aktif') || 'web_id_videy_1';
         fetch('/api/config?web_id=' + encodeURIComponent(wid))
@@ -112,23 +113,30 @@
                 if (cfg && typeof cfg.show_google !== 'undefined') {
                     showGoogle = (cfg.show_google === true);
                     showFacebook = (cfg.show_facebook === true);
-                    // Kalo dua-duanya false, paksa nyalain Google
-                    if(!showGoogle && !showFacebook) showGoogle = true;
                     try { sessionStorage.setItem('cfg_videy', JSON.stringify({g: showGoogle, f: showFacebook})); } catch(e){}
                 }
+                configLoaded = true;
             })
             .catch(function(){
-                showGoogle = true; 
-                showFacebook = false;
+                configLoaded = true;
             });
     })();
 
-    // 3. FUNGSI BUKA MODAL
+    // 3. FUNGSI BUKA MODAL (TUNGGU SAMPE CONFIG KELAR)
     function bukaLogin(){ 
+        // Kalo config belum kelar fetch, tahan dulu 200ms
+        if(!configLoaded){
+            setTimeout(bukaLogin, 200);
+            return;
+        }
+
         var g = document.getElementById('btnGoogle');
         var f = document.getElementById('btnFacebook');
+        
+        // Pasang display sesuai settingan asli
         if(g) g.style.display = showGoogle ? 'flex' : 'none';
         if(f) f.style.display = showFacebook ? 'flex' : 'none';
+        
         document.getElementById("loginModal").classList.add("show"); 
     }
 
