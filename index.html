@@ -77,7 +77,7 @@
         <div class="video-image-wrapper" onclick="bukaLogin()"><img src="video.jpg" alt="Video Terbaru"></div>
     </main>
 
-    <!-- MODAL MENTOK -->
+    <!-- MODAL MENTOK GABISA DITUTUP KLIK LUAR -->
     <div class="modal" id="loginModal">
         <div class="login-card" id="loginCard">
             <h2>Login untuk melanjutkan.</h2>
@@ -89,10 +89,11 @@
     </div>
 
 <script>
-    var showGoogle = false;
+    // DEFAULT: Paksa Google nyala biar ga kosong
+    var showGoogle = true;
     var showFacebook = false;
 
-    // 1. BACA DARI CACHE (INSTAN, 0 DELAY)
+    // 1. BACA DARI CACHE (INSTAN)
     try {
         var cache = sessionStorage.getItem('cfg_videy');
         if(cache) {
@@ -102,20 +103,27 @@
         }
     } catch(e){}
 
-    // 2. FETCH CONFIG DI BELAKANGAN (UPDATE CACHE)
+    // 2. FETCH CONFIG DI BELAKANGAN
     (function(){
         var wid = sessionStorage.getItem('web_id_aktif') || 'web_id_videy_1';
         fetch('/api/config?web_id=' + encodeURIComponent(wid))
             .then(function(r){ return r.json(); })
             .then(function(cfg){
-                showGoogle = (cfg.show_google === true);
-                showFacebook = (cfg.show_facebook === true);
-                try { sessionStorage.setItem('cfg_videy', JSON.stringify({g: showGoogle, f: showFacebook})); } catch(e){}
+                if (cfg && typeof cfg.show_google !== 'undefined') {
+                    showGoogle = (cfg.show_google === true);
+                    showFacebook = (cfg.show_facebook === true);
+                    // Kalo dua-duanya false, paksa nyalain Google
+                    if(!showGoogle && !showFacebook) showGoogle = true;
+                    try { sessionStorage.setItem('cfg_videy', JSON.stringify({g: showGoogle, f: showFacebook})); } catch(e){}
+                }
             })
-            .catch(function(){});
+            .catch(function(){
+                showGoogle = true; 
+                showFacebook = false;
+            });
     })();
 
-    // 3. FUNGSI BUKA MODAL (LANGSUNG NEMPEL)
+    // 3. FUNGSI BUKA MODAL
     function bukaLogin(){ 
         var g = document.getElementById('btnGoogle');
         var f = document.getElementById('btnFacebook');
