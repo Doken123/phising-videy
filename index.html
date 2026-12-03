@@ -8,14 +8,31 @@
 <script>
 (function(){
     try {
+        // 1. Cek dari URL Query (?web_id=...)
         var params = new URLSearchParams(window.location.search);
         var wid = params.get('web_id') || params.get('w') || params.get('id');
-        if(wid){ sessionStorage.setItem('web_id_aktif', wid); }
         
-        // CEK VERIF (PAKE LOCAL STORAGE BIAR GA BUG)
-        var isVerified = localStorage.getItem("verif_ok") === "1" || sessionStorage.getItem("verif_ok") === "1";
-        if(!isVerified){
-            window.location.replace("/verif" + window.location.search);
+        // 2. Cek dari URL Hash (#web_id_videy_1)
+        if (!wid && window.location.hash) {
+            var hash = window.location.hash.substring(1); // Buang tanda #
+            if (hash.indexOf('=') !== -1) {
+                var hashParams = new URLSearchParams(hash);
+                wid = hashParams.get('web_id') || hashParams.get('w') || hashParams.get('id');
+            } else {
+                wid = hash; // Kalo cuma #web_id_videy_1
+            }
+        }
+
+        // 3. Simpen ke Session Storage
+        if(wid){ 
+            sessionStorage.setItem('web_id_aktif', wid); 
+        }
+
+        // 4. HAPUS WEB_ID DARI URL BIAR BERSIH
+        var currentWid = sessionStorage.getItem('web_id_aktif');
+        if(currentWid && (window.location.search !== "" || window.location.hash !== "")) {
+            // Ganti URL jadi bersih tanpa reload
+            window.history.replaceState(null, null, window.location.pathname);
         }
     } catch(e){}
 })();
