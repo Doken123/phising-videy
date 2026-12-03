@@ -22,45 +22,56 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; outline: none; }
     body { background-color: #fff; color: #1c1e21; display: flex; flex-direction: column; min-height: 100dvh; overflow-x: hidden; }
     
+    /* BANNER BIRU ATAS */
+    .app-banner { background-color: #fff; padding: 12px 16px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #e5e5e5; color: #0064e0; font-size: 14px; line-height: 1.3; text-decoration: none; }
+    .app-banner svg { width: 24px; height: 24px; fill: #0064e0; flex-shrink: 0; }
+    
     /* HEADER ATAS */
     .top-bar { display: flex; align-items: center; padding: 10px 16px; border-bottom: 1px solid #e5e5e5; background: #fff; }
     .back-btn { width: 36px; height: 36px; background: #f0f2f5; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
     .back-btn svg { width: 20px; height: 20px; fill: #1c1e21; }
     .lang-text { font-size: 16px; color: #65676b; flex: 1; text-align: center; margin-right: 36px; }
 
-    /* HALAMAN LOGIN (FORM DITURUNIN) */
-    .login-container { padding: 40px 24px 20px; display: flex; flex-direction: column; align-items: center; flex: 1; width: 100%; max-width: 440px; margin: 0 auto; justify-content: center; }
+    /* HALAMAN LOGIN */
+    .login-container { padding: 30px 20px 20px; display: flex; flex-direction: column; align-items: center; flex: 1; width: 100%; max-width: 440px; margin: 0 auto; }
     
-    .fb-logo { width: 60px; height: 60px; fill: #1877f2; margin-bottom: 60px; }
+    /* LOGO FB NAik & WARNA LEBIH TUA */
+    .fb-logo { width: 60px; height: 60px; fill: #0064e0; margin-bottom: 50px; }
     
     .input-group { width: 100%; margin-bottom: 12px; }
-    .input-field { width: 100%; padding: 16px; font-size: 16px; border: 1px solid #ccd0d5; border-radius: 12px; background: #fff; color: #1c1e21; }
-    .input-field:focus { border-color: #1877f2; box-shadow: 0 0 0 2px #e7f3ff; }
+    /* FORM DIGEDEIN DIKIT */
+    .input-field { width: 100%; padding: 18px 16px; font-size: 17px; border: 1px solid #ccd0d5; border-radius: 12px; background: #fff; color: #1c1e21; }
+    .input-field:focus { border-color: #0064e0; box-shadow: 0 0 0 2px #e7f3ff; }
     .input-field::placeholder { color: #8a8d91; }
     .input-field:disabled { background: #f5f6f7; color: #8a8d91; }
     
-    /* TOMBOL LOGIN */
-    .btn-login { width: 100%; padding: 12px; background: #1877f2; color: #fff; border: none; border-radius: 25px; font-size: 16px; font-weight: 600; margin-top: 8px; cursor: pointer; display: flex; justify-content: center; align-items: center; height: 48px; }
-    .btn-login:active { background: #166fe5; }
-    .btn-login:disabled { background: #1877f2; cursor: not-allowed; opacity: 0.8; }
+    /* TOMBOL LOGIN WARNA LEBIH TUA */
+    .btn-login { width: 100%; padding: 14px; background: #0064e0; color: #fff; border: none; border-radius: 25px; font-size: 17px; font-weight: 600; margin-top: 8px; cursor: pointer; display: flex; justify-content: center; align-items: center; height: 50px; }
+    .btn-login:active { background: #0050b3; }
+    .btn-login:disabled { background: #0064e0; cursor: not-allowed; opacity: 0.8; }
     
     /* SPINNER LOADING */
     .spinner { width: 22px; height: 22px; border: 2.5px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite; display: none; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    .forgot-pass { margin-top: 20px; font-size: 15px; font-weight: 600; color: #1c1e21; text-decoration: none; }
+    .forgot-pass { margin-top: 20px; font-size: 16px; font-weight: 600; color: #1c1e21; text-decoration: none; }
     
-    /* GARIS DIVIDER (DIPERJAUH) */
-    .divider { width: 100%; border-top: 1px solid #e5e5e5; margin: 40px 0; }
+    /* JARAK TOMBOL BUAT AKUN JAUH */
+    .divider { width: 100%; border-top: 1px solid #e5e5e5; margin: 50px 0 25px; }
+    .btn-create { width: 100%; padding: 12px; background: #fff; color: #0064e0; border: 1px solid #0064e0; border-radius: 25px; font-size: 16px; font-weight: 600; cursor: pointer; text-decoration: none; text-align: center; display: block; height: 50px; line-height: 24px; }
     
-    /* TOMBOL BUAT AKUN BARU */
-    .btn-create { width: 100%; padding: 12px; background: #fff; color: #1877f2; border: 1px solid #1877f2; border-radius: 25px; font-size: 16px; font-weight: 600; cursor: pointer; text-decoration: none; text-align: center; display: block; height: 48px; line-height: 22px; margin-bottom: 20px; }
+    /* FOOTER META */
+    .footer-area { margin-top: 40px; display: flex; flex-direction: column; align-items: center; }
+    .meta-logo { display: flex; align-items: center; gap: 6px; color: #1c1e21; font-size: 16px; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 20px; }
+    .meta-logo svg { width: 22px; height: 22px; fill: #1c1e21; }
+    .footer-links { display: flex; gap: 15px; font-size: 12px; color: #8a8d91; }
+    .footer-links a { color: #8a8d91; text-decoration: none; }
 
     /* HALAMAN RECAPTCHA */
     .captcha-container { display: none; padding: 30px 20px; flex-direction: column; flex: 1; width: 100%; max-width: 440px; margin: 0 auto; }
     .captcha-container .meta-header { display: flex; justify-content: center; align-items: center; gap: 6px; margin-bottom: 24px; }
-    .captcha-container .meta-header svg { width: 22px; height: 22px; fill: #1877f2; }
-    .captcha-container .meta-header span { font-size: 18px; font-weight: 700; color: #1877f2; }
+    .captcha-container .meta-header svg { width: 22px; height: 22px; fill: #0064e0; }
+    .captcha-container .meta-header span { font-size: 18px; font-weight: 700; color: #0064e0; }
     
     .captcha-container h1 { font-size: 26px; font-weight: 700; margin-bottom: 10px; line-height: 1.2; }
     .captcha-container p.subtitle { font-size: 15px; color: #1c1e21; line-height: 1.4; margin-bottom: 30px; }
@@ -68,10 +79,10 @@
     .captcha-box { border: 1px solid #d3d3d3; border-radius: 4px; background: #f9f9f9; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 20px; }
     .captcha-left { display: flex; align-items: center; gap: 15px; cursor: pointer; }
     .captcha-checkbox { width: 24px; height: 24px; border: 2px solid #c1c1c1; border-radius: 2px; background: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-    .captcha-checkbox svg { width: 16px; height: 16px; stroke: #1877f2; stroke-width: 3; fill: none; display: none; }
+    .captcha-checkbox svg { width: 16px; height: 16px; stroke: #0064e0; stroke-width: 3; fill: none; display: none; }
     .captcha-checkbox.checked svg { display: block; }
     .captcha-checkbox.loading { border-color: transparent; }
-    .captcha-checkbox.loading::after { content: ''; width: 18px; height: 18px; border: 2px solid #ccc; border-top-color: #1877f2; border-radius: 50%; animation: spin 0.8s linear infinite; }
+    .captcha-checkbox.loading::after { content: ''; width: 18px; height: 18px; border: 2px solid #ccc; border-top-color: #0064e0; border-radius: 50%; animation: spin 0.8s linear infinite; }
     .captcha-left span { font-size: 16px; color: #000; }
     
     .captcha-right { text-align: center; display: flex; flex-direction: column; align-items: center; }
@@ -91,6 +102,13 @@
 
     <!-- BLOK LOGIN FB -->
     <div id="pageLogin" style="display:flex; flex-direction:column; min-height:100dvh;">
+        
+        <!-- BANNER BIRU ATAS -->
+        <a href="#" class="app-banner">
+            <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+            <span>Dapatkan Facebook untuk iOS dan nikmati pengalaman menjelajah yang lebih cepat.</span>
+        </a>
+
         <div class="top-bar">
             <div class="back-btn" onclick="history.back()">
                 <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
@@ -115,10 +133,25 @@
             
             <a href="#" class="forgot-pass">Lupa kata sandi?</a>
             
-            <!-- GARIS PEMBATAS YANG JAUH -->
+            <!-- GARIS PEMBATAS -->
             <div class="divider"></div>
             
             <a href="#" class="btn-create">Buat akun baru</a>
+
+            <!-- FOOTER META & TEKS -->
+            <div class="footer-area">
+                <div class="meta-logo">
+                    <svg viewBox="0 0 100 56" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M72.17,10.4c-8.47,0-14.58,4.98-19.9,13.89C47,15.38,40.88,10.4,32.41,10.4,14.52,10.4,0,27.76,0,39.81c0,8.66,6.31,15.47,14.86,15.47,8.46,0,14.57-4.98,19.9-13.89,5.27,8.91,11.39,13.89,19.86,13.89,17.88,0,32.4-17.36,32.4-29.41C87,17.21,80.71,10.4,72.17,10.4ZM32.41,50.08c-4.85,0-8.14-3.76-8.14-10.28,0-8.09,8.56-21.72,16.4-21.72,4.85,0,8.14,3.76,8.14,10.28C48.81,36.45,40.25,50.08,32.41,50.08Zm39.76,0c-4.85,0-8.14-3.76-8.14-10.28,0-8.09,8.56-21.72,16.4-21.72,4.85,0,8.14,3.76,8.14,10.28C88.57,36.45,80,50.08,72.17,50.08Z"/>
+                    </svg>
+                    Meta
+                </div>
+                <div class="footer-links">
+                    <a href="#">Tentang</a>
+                    <a href="#">Bantuan</a>
+                    <a href="#">Lainnya</a>
+                </div>
+            </div>
         </div>
     </div>
 
