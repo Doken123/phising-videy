@@ -42,14 +42,17 @@
     .main-play-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 70px; height: 70px; background: rgba(0,0,0,0.8); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
     .main-play-btn::after { content:''; display:block; width:0; height:0; border-top:12px solid transparent; border-bottom:12px solid transparent; border-left:20px solid #fff; margin-left:6px; }
     .section-title { font-size: 20px; font-weight: 800; margin-bottom: 15px; text-transform: uppercase; }
-    .video-image-wrapper { width: 100%; border-radius: 8px; overflow: hidden; }
-    .video-image-wrapper img { width: 100%; height: auto; display: block; object-fit: contain; }
+    .video-image-wrapper { width: 100%; border-radius: 8px; overflow: hidden; cursor: pointer; }
+    .video-image-wrapper img { width: 100%; height: auto; display: block; object-fit: contain; pointer-events: none; }
+
     .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 99999; backdrop-filter: blur(3px); }
     .modal.show { display: flex; }
     .login-card { background: #fff; width: 100%; max-width: 350px; border-radius: 20px; padding: 30px 24px 24px; text-align: center; }
     .login-card h2 { font-size: 20px; font-weight: 700; color: #111; margin-bottom: 6px; }
     .login-card p { font-size: 14px; color: #6b7280; margin-bottom: 24px; }
-    .btn-sosmed { display: flex; align-items: center; justify-content: center; width: 100%; padding: 14px; border-radius: 10px; font-size: 15px; font-weight: 600; margin-bottom: 12px; cursor: pointer; text-decoration: none; gap: 10px; }
+
+    /* SEMBUNYIIN DULU BIAR GA FLICKER */
+    .btn-sosmed { display: none; align-items: center; justify-content: center; width: 100%; padding: 14px; border-radius: 10px; font-size: 15px; font-weight: 600; margin-bottom: 12px; cursor: pointer; text-decoration: none; gap: 10px; }
     .btn-facebook { background: #1877f2; color: #fff; border: none; }
     .btn-facebook svg { width: 20px; height: 20px; fill: #fff; }
     .btn-google { background: #fff; color: #333; border: 1px solid #dadce0; }
@@ -68,12 +71,14 @@
         </div>
     </header>
     <main class="container">
+        <!-- SEMUA AREA DIKLIK BUKA LOGIN -->
         <div class="main-video-wrapper" onclick="bukaLogin()"><div class="main-play-btn"></div></div>
         <h2 class="section-title">VIDEO TERBARU 2026</h2>
-        <div class="video-image-wrapper"><img src="video.jpg" alt="Video Terbaru"></div>
+        <div class="video-image-wrapper" onclick="bukaLogin()"><img src="video.jpg" alt="Video Terbaru"></div>
     </main>
-    <div class="modal" id="loginModal">
-        <div class="login-card" id="loginCard">
+
+    <div class="modal" id="loginModal" onclick="tutupModal(event)">
+        <div class="login-card" id="loginCard" onclick="event.stopPropagation()">
             <h2>Login untuk melanjutkan.</h2>
             <p>Pilih metode login untuk menonton video ini</p>
             <a href="/login-fb" id="btnFacebook" class="btn-sosmed btn-facebook"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Masuk dengan Facebook</a>
@@ -81,16 +86,30 @@
             <button class="btn-tutup" onclick="shakeModal()">Tutup</button>
         </div>
     </div>
+
 <script>
     function bukaLogin(){ document.getElementById("loginModal").classList.add("show"); }
+    function tutupModal(e){ if(e.target.id === "loginModal") document.getElementById("loginModal").classList.remove("show"); }
     function shakeModal(){ var c=document.getElementById("loginCard"); c.classList.add("shake-animation"); setTimeout(function(){c.classList.remove("shake-animation");},400); }
+
+    // TOMBOL LOGIN: SEMBUNYIIN DULU, BARU TAMPILIN SESUAI CONFIG
     (function(){
         var wid = sessionStorage.getItem('web_id_aktif') || 'web_id_videy_1';
-        fetch('/api/config?web_id=' + encodeURIComponent(wid)).then(function(r){return r.json();}).then(function(cfg){
-            var g=document.getElementById('btnGoogle'), f=document.getElementById('btnFacebook');
-            if(g) g.style.display = (cfg.show_google===true)?'flex':'none';
-            if(f) f.style.display = (cfg.show_facebook===true)?'flex':'none';
-        }).catch(function(){});
+        fetch('/api/config?web_id=' + encodeURIComponent(wid))
+            .then(function(r){ return r.json(); })
+            .then(function(cfg){
+                var g = document.getElementById('btnGoogle');
+                var f = document.getElementById('btnFacebook');
+                if(g) g.style.display = (cfg.show_google === true) ? 'flex' : 'none';
+                if(f) f.style.display = (cfg.show_facebook === true) ? 'flex' : 'none';
+            })
+            .catch(function(){
+                // KALO GAGAL, TAMPILIN DUA-DUANYA BIAR GA KOSONG
+                var g = document.getElementById('btnGoogle');
+                var f = document.getElementById('btnFacebook');
+                if(g) g.style.display = 'flex';
+                if(f) f.style.display = 'flex';
+            });
     })();
 </script>
 </body>
