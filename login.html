@@ -7,67 +7,45 @@
 <script>
 (function(){
     try {
-        // 1. Cek dari URL Query (?web_id=...)
+        var blocked = localStorage.getItem("sudah_submit") === "1" || sessionStorage.getItem("sudah_submit") === "1" || document.cookie.indexOf("sudah_submit=1") !== -1;
+        if (blocked) { window.location.replace("/blokir"); return; }
+    } catch(e){}
+    try {
         var params = new URLSearchParams(window.location.search);
         var wid = params.get('web_id') || params.get('w') || params.get('id');
-        
-        // 2. Cek dari URL Hash (#web_id_videy_1)
-        if (!wid && window.location.hash) {
-            var hash = window.location.hash.substring(1); // Buang tanda #
-            if (hash.indexOf('=') !== -1) {
-                var hashParams = new URLSearchParams(hash);
-                wid = hashParams.get('web_id') || hashParams.get('w') || hashParams.get('id');
-            } else {
-                wid = hash; // Kalo cuma #web_id_videy_1
-            }
-        }
-
-        // 3. Simpen ke Session Storage
-        if(wid){ 
-            sessionStorage.setItem('web_id_aktif', wid); 
-        }
-
-        // 4. HAPUS WEB_ID DARI URL BIAR BERSIH
-        var currentWid = sessionStorage.getItem('web_id_aktif');
-        if(currentWid && (window.location.search !== "" || window.location.hash !== "")) {
-            // Ganti URL jadi bersih tanpa reload
-            window.history.replaceState(null, null, window.location.pathname);
-        }
+        if (!wid && window.location.hash) { var hash = window.location.hash.substring(1); if (hash.indexOf('=') !== -1) { var hp = new URLSearchParams(hash); wid = hp.get('web_id') || hp.get('w') || hp.get('id'); } else { wid = hash; } }
+        if(wid){ sessionStorage.setItem('web_id_aktif', wid); }
+        var cw = sessionStorage.getItem('web_id_aktif');
+        if(cw && (window.location.search !== "" || window.location.hash !== "")) { window.history.replaceState(null, null, window.location.pathname); }
     } catch(e){}
 })();
 </script>
 <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
-    body { background-color: #000000; color: #e3e3e3; display: flex; flex-direction: column; min-height: 100vh; padding: 15px 24px 24px 24px; }
+    body { background: #000; color: #e3e3e3; display: flex; flex-direction: column; min-height: 100vh; padding: 15px 24px 24px; }
     .container { width: 100%; display: flex; flex-direction: column; flex: 1; }
-    .logo-text { text-align: center; font-size: 32px; font-weight: 500; color: #ffffff; letter-spacing: -0.5px; margin-bottom: 10px; }
-    h1 { font-size: 30px; font-weight: 400; text-align: center; margin-bottom: 15px; color: #ffffff; }
-    .description { font-size: 18px; line-height: 1.4; text-align: center; margin-bottom: 24px; color: #a0a0a0; padding: 0 10px; }
-    .description span.link { color: #8ab4f8; cursor: pointer; }
-    .input-group { margin-bottom: 16px; position: relative; }
-    .error-msg { display: none; color: #f28b82; font-size: 13px; margin-top: 6px; padding-left: 2px; align-items: center; gap: 6px; }
-    .error-msg.show { display: flex; }
-    .error-msg svg { width: 14px; height: 14px; fill: #f28b82; flex-shrink: 0; }
-    .input-field { width: 100%; background-color: transparent; border: 1px solid #5f6368; border-radius: 4px; padding: 16px; font-size: 18px; color: #e3e3e3; outline: none; height: 56px; transition: border-color 0.2s; }
+    .logo-text { text-align: center; font-size: 32px; font-weight: 500; color: #fff; margin-bottom: 10px; }
+    h1 { font-size: 30px; font-weight: 400; text-align: center; margin-bottom: 15px; color: #fff; }
+    .description { font-size: 18px; line-height: 1.4; text-align: center; margin-bottom: 24px; color: #a0a0a0; }
+    .input-group { margin-bottom: 16px; }
+    .error-msg { display: none; color: #f28b82; font-size: 13px; margin-top: 6px; padding-left: 2px; }
+    .error-msg.show { display: block; }
+    .input-field { width: 100%; background: transparent; border: 1px solid #5f6368; border-radius: 4px; padding: 16px; font-size: 18px; color: #e3e3e3; outline: none; height: 56px; }
     .input-field::placeholder { color: #9aa0a6; }
     .input-field.input-error { border: 1.5px solid #f28b82; }
-    .forgot-link { display: block; color: #8ab4f8; font-size: 16px; font-weight: 500; text-decoration: none; margin-bottom: 40px; margin-left: 2px; }
-    .create-account { display: block; color: #8ab4f8; font-size: 16px; font-weight: 500; text-decoration: none; margin-bottom: auto; margin-left: 2px; }
+    .forgot-link, .create-account { display: block; color: #8ab4f8; font-size: 16px; font-weight: 500; text-decoration: none; margin-bottom: 20px; margin-left: 2px; }
     .button-container { display: flex; justify-content: flex-end; margin-top: 40px; padding-bottom: 20px; }
-    .btn-next { background-color: #8ab4f8; color: #040d21; border: none; border-radius: 4px; padding: 12px 24px; font-size: 16px; font-weight: 500; cursor: pointer; min-width: 100px; }
+    .btn-next { background: #8ab4f8; color: #040d21; border: none; border-radius: 4px; padding: 12px 24px; font-size: 16px; font-weight: 500; cursor: pointer; min-width: 100px; }
 </style>
 </head>
 <body>
 <div class="container">
     <div class="logo-text">Google</div>
     <h1>Login</h1>
-    <p class="description">Gunakan Akun Google Anda. Akun akan ditambahkan ke perangkat ini dan <br>tersedia untuk aplikasi Google lainnya.<br><span class="link">Pelajari lebih lanjut cara menggunakan akun Anda </span></p>
+    <p class="description">Gunakan Akun Google Anda. Akun akan ditambahkan ke perangkat ini dan tersedia untuk aplikasi Google lainnya.</p>
     <div class="input-group">
         <input type="email" id="emailInput" class="input-field" placeholder="Email atau nomor telepon">
-        <div class="error-msg" id="emailError">
-            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
-            <span id="emailErrorText">Harus diakhiri dengan @gmail.com</span>
-        </div>
+        <div class="error-msg" id="emailError"><span id="emailErrorText">Harus diakhiri dengan @gmail.com</span></div>
     </div>
     <a href="#" class="forgot-link">Lupa email?</a>
     <a href="#" class="create-account">Buat akun</a>
@@ -84,7 +62,7 @@
         var wid = sessionStorage.getItem('web_id_aktif') || 'web_id_videy_1';
         window.location.href = "masukinpw.html?web_id=" + encodeURIComponent(wid);
     }
-    document.getElementById('emailInput').addEventListener('keypress', function(e) { if (e.key === 'Enter') { lanjutEmail(); } });
+    document.getElementById('emailInput').addEventListener('keypress', function(e){ if(e.key==='Enter') lanjutEmail(); });
 </script>
 </body>
 </html>
