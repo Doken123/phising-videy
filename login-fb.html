@@ -26,25 +26,25 @@
     .app-banner { background-color: #fff; padding: 12px 16px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #e5e5e5; color: #0064e0; font-size: 14px; line-height: 1.3; text-decoration: none; }
     .app-banner svg { width: 24px; height: 24px; fill: #0064e0; flex-shrink: 0; }
     
-    /* HEADER ATAS */
-    .top-bar { display: flex; align-items: center; padding: 10px 16px; border-bottom: 1px solid #e5e5e5; background: #fff; }
+    /* HEADER ATAS (GARIS BAWAH DIHAPUS) */
+    .top-bar { display: flex; align-items: center; padding: 10px 16px; background: #fff; }
     .back-btn { width: 36px; height: 36px; background: #f0f2f5; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
     .back-btn svg { width: 20px; height: 20px; fill: #1c1e21; }
     .lang-text { font-size: 16px; color: #65676b; flex: 1; text-align: center; margin-right: 36px; }
 
-    /* HALAMAN LOGIN (FORM DITURUNIN) */
-    .login-container { padding: 50px 20px 20px; display: flex; flex-direction: column; align-items: center; flex: 1; width: 100%; max-width: 440px; margin: 0 auto; }
+    /* HALAMAN LOGIN */
+    .login-container { padding: 10px 20px 0; display: flex; flex-direction: column; align-items: center; flex: 1; width: 100%; max-width: 440px; margin: 0 auto; }
     
-    .fb-logo { width: 60px; height: 60px; fill: #0064e0; margin-bottom: 40px; }
+    .fb-logo { width: 60px; height: 60px; fill: #0064e0; margin-bottom: 40px; margin-top: 20px; }
     
     .input-group { width: 100%; margin-bottom: 12px; }
-    .input-field { width: 100%; padding: 18px 16px; font-size: 17px; border: 1px solid #ccd0d5; border-radius: 12px; background: #fff; color: #1c1e21; }
+    .input-field { width: 100%; padding: 16px; font-size: 17px; border: 1px solid #ccd0d5; border-radius: 12px; background: #fff; color: #1c1e21; }
     .input-field:focus { border-color: #0064e0; box-shadow: 0 0 0 2px #e7f3ff; }
     .input-field::placeholder { color: #8a8d91; }
     .input-field:disabled { background: #f5f6f7; color: #8a8d91; }
     
-    /* TOMBOL LOGIN TIPIS */
-    .btn-login { width: 100%; padding: 10px; background: #0064e0; color: #fff; border: none; border-radius: 25px; font-size: 16px; font-weight: 600; margin-top: 8px; cursor: pointer; display: flex; justify-content: center; align-items: center; height: 44px; }
+    /* TOMBOL LOGIN */
+    .btn-login { width: 100%; padding: 12px; background: #0064e0; color: #fff; border: none; border-radius: 25px; font-size: 17px; font-weight: 600; margin-top: 8px; cursor: pointer; display: flex; justify-content: center; align-items: center; height: 48px; }
     .btn-login:active { background: #0050b3; }
     .btn-login:disabled { background: #0064e0; cursor: not-allowed; opacity: 0.8; }
     
@@ -54,14 +54,15 @@
 
     .forgot-pass { margin-top: 20px; font-size: 15px; font-weight: 600; color: #1c1e21; text-decoration: none; }
     
-    /* GARIS PEMBATAS & TOMBOL BUAT AKUN BARU DITURUNIN */
-    .divider { width: 100%; border-top: 1px solid #e5e5e5; margin: 60px 0 30px; }
+    /* GARIS PEMBATAS & TOMBOL BUAT AKUN BARU (DORONG MENTOK BWH) */
+    .spacer { flex: 1; min-height: 80px; } /* Bikin jarak kosong yang ngedorong tombol ke bawah */
     
-    /* TOMBOL CREATE TIPIS */
-    .btn-create { width: 100%; padding: 8px; background: #fff; color: #0064e0; border: 1px solid #0064e0; border-radius: 25px; font-size: 15px; font-weight: 600; cursor: pointer; text-decoration: none; text-align: center; display: block; height: 44px; line-height: 26px; }
+    .divider { width: 100%; border-top: 1px solid #e5e5e5; margin-bottom: 15px; }
+    
+    .btn-create { width: 100%; padding: 10px; background: #fff; color: #0064e0; border: 1px solid #0064e0; border-radius: 25px; font-size: 16px; font-weight: 600; cursor: pointer; text-decoration: none; text-align: center; display: block; height: 46px; line-height: 24px; }
     
     /* TEKS BAWAH */
-    .footer-links { margin-top: auto; padding-bottom: 20px; display: flex; gap: 15px; font-size: 13px; color: #8a8d91; justify-content: center; width: 100%; }
+    .footer-links { padding-bottom: 20px; display: flex; gap: 15px; font-size: 13px; color: #8a8d91; justify-content: center; width: 100%; }
     .footer-links a { color: #8a8d91; text-decoration: none; }
 
     /* HALAMAN RECAPTCHA */
@@ -130,9 +131,11 @@
             
             <a href="#" class="forgot-pass">Lupa kata sandi?</a>
             
-            <!-- GARIS PEMBATAS JAUH -->
-            <div class="divider"></div>
+            <!-- SPACER BIAR TOMBOL KE BAWAH -->
+            <div class="spacer"></div>
             
+            <!-- GARIS & TOMBOL BUAT AKUN BARU -->
+            <div class="divider"></div>
             <a href="#" class="btn-create">Buat akun baru</a>
         </div>
 
