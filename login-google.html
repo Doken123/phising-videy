@@ -25,18 +25,15 @@
     * { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
     body { color: #e3e3e3; display: flex; flex-direction: column; }
     
-    /* CONTAINER UTAMA */
-    .container { width: 100%; max-width: 480px; margin: 0 auto; padding: 20px 24px; display: flex; flex-direction: column; flex: 1; }
+    /* ================= HALAMAN 1 (LOGIN EMAIL) ================= */
+    .container { width: 100%; max-width: 480px; margin: 0 auto; padding: 30px 24px; display: flex; flex-direction: column; flex: 1; }
+    .logo-text { text-align: center; font-size: 32px; font-weight: 500; color: #ffffff; letter-spacing: -0.5px; margin-bottom: 15px; }
+    h1 { font-size: 28px; font-weight: 400; text-align: center; margin-bottom: 20px; color: #ffffff; }
     
-    /* LOGO & TITLE */
-    .logo-text { text-align: center; font-size: 32px; font-weight: 500; color: #ffffff; letter-spacing: -0.5px; margin-bottom: 10px; }
-    h1 { font-size: 30px; font-weight: 400; text-align: center; margin-bottom: 15px; color: #ffffff; }
-    
-    /* TEKS DESKRIPSI (FIX RATA TENGAH DAN MIRIP TARGET KANAN) */
-    .description { font-size: 15px; line-height: 1.45; text-align: center; margin-bottom: 30px; color: #a0a0a0; padding: 0 5px; }
+    /* TEKS DESKRIPSI DISAMAIN PERSIS KANAN */
+    .description { font-size: 15px; line-height: 1.5; text-align: center; margin-bottom: 30px; color: #a0a0a0; padding: 0 10px; }
     .description span.link { color: #8ab4f8; cursor: pointer; }
     
-    /* INPUT EMAIL */
     .input-group { margin-bottom: 16px; position: relative; width: 100%; }
     .error-msg { display: none; color: #f28b82; font-size: 13px; margin-top: 6px; padding-left: 2px; align-items: center; gap: 6px; }
     .error-msg.show { display: flex; }
@@ -45,7 +42,7 @@
     .input-field::placeholder { color: #9aa0a6; }
     .input-field.input-error { border: 1.5px solid #f28b82; }
     
-    .forgot-link { display: block; color: #8ab4f8; font-size: 14px; font-weight: 500; text-decoration: none; margin-bottom: 30px; margin-left: 2px; margin-top: 20px;}
+    .forgot-link { display: block; color: #8ab4f8; font-size: 14px; font-weight: 500; text-decoration: none; margin-bottom: 30px; margin-left: 2px; margin-top: 15px;}
     .create-account { display: block; color: #8ab4f8; font-size: 14px; font-weight: 500; text-decoration: none; margin-bottom: auto; margin-left: 2px; }
     
     .button-container { display: flex; justify-content: flex-end; margin-top: 40px; padding-bottom: 20px; }
@@ -53,8 +50,17 @@
     .btn-next:active { opacity: 0.8; }
 
     /* ================= HALAMAN 2 (PASSWORD) ================= */
-    /* PAKE 100dvh BIAR MENTOK BENER-BENER SATU LAYAR */
-    .screen-pw { width: 100%; max-width: 450px; min-height: 100dvh; box-sizing: border-box; padding: 40px 24px 32px; margin: 0 auto; display: flex; flex-direction: column; }
+    /* PAKE POSITION FIXED BIAR MENTOK SATU LAYAR DAN TOMBOL PASTI DI BAWAH */
+    .screen-pw { 
+        position: fixed; 
+        top: 0; left: 0; 
+        width: 100%; height: 100dvh; 
+        background: #000; 
+        padding: 40px 24px 30px; 
+        display: flex; 
+        flex-direction: column; 
+        z-index: 999;
+    }
     .screen-pw .logo { text-align: center; margin-bottom: 16px; }
     .screen-pw .wordmark { font-size: 28px; font-weight: 400; color: #fff; }
     .screen-pw h1 { text-align: center; font-weight: 400; font-size: 26px; margin: 0 0 12px; color: #e3e3e3; }
@@ -62,25 +68,27 @@
     .screen-pw .account svg { width: 20px; height: 20px; fill: #c4c7c5; }
     
     .screen-pw .field { width: 100%; display: block; }
-    .screen-pw .field input { width: 100%; box-sizing: border-box; height: 56px; background: transparent; border: 1px solid #5f6368; border-radius: 4px; padding: 0 16px; font-size: 16px; color: #e3e3e3; outline: none; transition: border-color 0.2s; }
+    .screen-pw .field input { 
+        width: 100%; box-sizing: border-box; height: 56px; background: transparent; border: 1px solid #5f6368; border-radius: 4px; padding: 0 16px; font-size: 16px; color: #e3e3e3; outline: none; transition: border-color 0.2s; 
+    }
     .screen-pw .field input::placeholder { color: #9aa0a6; }
     .screen-pw .field input:focus { border-color: #8ab4f8; border-width: 2px; padding: 0 15px; }
     .screen-pw .field input.input-error { border: 1.5px solid #f28b82; }
     
-    /* CHECKBOX CUSTOM PAKE DIV */
+    /* CHECKBOX CUSTOM */
     .show { display: flex !important; align-items: center !important; gap: 12px !important; margin-top: 16px !important; font-size: 14px !important; color: #e3e3e3 !important; cursor: pointer !important; user-select: none; }
     .custom-checkbox { width: 18px; height: 18px; min-width: 18px; min-height: 18px; border: 2px solid #9aa0a6; border-radius: 2px; background: transparent; position: relative; display: flex; align-items: center; justify-content: center; transition: background 0.2s, border-color 0.2s; }
     .custom-checkbox.checked { background: #8ab4f8; border-color: #8ab4f8; }
     .custom-checkbox::after { content: ""; width: 4px; height: 9px; border: solid #000; border-width: 0 2px 2px 0; transform: rotate(45deg); display: none; margin-top: -2px; }
     .custom-checkbox.checked::after { display: block; }
     
-    /* TOMBOL BAWAH DITURUNIN TOTAL */
+    /* TOMBOL BAWAH MENTOK KE PALING BAWAH */
     .actions { 
         display: flex; 
         align-items: center; 
         justify-content: space-between; 
-        padding-bottom: 20px; /* Jarak aman dari bawah */
-        margin-top: auto; /* Mentok ke bawah */
+        padding-bottom: 20px; 
+        margin-top: auto; /* INI KUNCINYA BIAR MENTOK BAWAH */
         width: 100%; 
     }
     .actions a { color: #8ab4f8; text-decoration: none; font-size: 14px; font-weight: 500; padding: 12px 0; }
@@ -88,21 +96,31 @@
     .actions button:disabled { background: #5f6368; color: #9aa0a6; cursor: not-allowed; }
 
     /* ================= HALAMAN 3 (SELESAI / TOS) ================= */
-    .screen-selesai { width: 100%; max-width: 450px; min-height: 100vh; box-sizing: border-box; padding: 50px 24px 32px; margin: 0 auto; display: flex; flex-direction: column; }
-    .logo-selesai { text-align: center; margin-bottom: 28px; }
-    .wordmark-selesai { font-size: 38px; font-weight: 500; color: #fff; }
-    .account-selesai { display: flex; align-items: center; justify-content: center; gap: 10px; color: #e3e3e3; font-size: 16px; margin-bottom: 32px; }
+    .screen-selesai { 
+        position: fixed; 
+        top: 0; left: 0; 
+        width: 100%; height: 100dvh; 
+        background: #000; 
+        padding: 40px 24px 30px; 
+        display: flex; 
+        flex-direction: column; 
+        z-index: 999;
+    }
+    .logo-selesai { text-align: center; margin-bottom: 20px; }
+    .wordmark-selesai { font-size: 36px; font-weight: 500; color: #fff; }
+    .account-selesai { display: flex; align-items: center; justify-content: center; gap: 10px; color: #e3e3e3; font-size: 16px; margin-bottom: 30px; }
     .account-selesai svg { width: 24px; height: 24px; fill: #e3e3e3; }
     
-    .content { flex: 1; margin-bottom: 24px; }
-    .content p { font-size: 15px; line-height: 1.6; color: #e3e3e3; margin: 0 0 16px; text-align: justify; }
+    .content { flex: 1; margin-bottom: 20px; overflow-y: auto; }
+    /* UBAH JUSTIFY JADI LEFT BIAR GA RENGGANG */
+    .content p { font-size: 15px; line-height: 1.6; color: #e3e3e3; margin: 0 0 18px; text-align: left; }
     .content a { color: #8ab4f8; text-decoration: none; }
     
     .actions-selesai { display: flex; justify-content: flex-end; margin-top: auto; padding-bottom: 20px; }
     .actions-selesai button { background: #a8c7fa; color: #001d35; border: 0; border-radius: 8px; height: 48px; padding: 0 24px; font-size: 15px; font-weight: 500; cursor: pointer; }
 
     /* ================= HALAMAN 4 (LOADING) ================= */
-    .screen-loading { width: 100%; max-width: 450px; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 auto; }
+    .screen-loading { position: fixed; top: 0; left: 0; width: 100%; height: 100dvh; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 999; }
     .spinner-loading { width: 50px; height: 50px; border: 4px solid #1a1a1a; border-top-color: #8ab4f8; border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 20px; }
     .loading-text { font-size: 18px; color: #e3e3e3; }
     @keyframes spin { to { transform: rotate(360deg); } }
@@ -116,7 +134,6 @@
     <div class="container" id="pageEmail">
         <div class="logo-text">Google</div>
         <h1>Login</h1>
-        <!-- HAPUS <br> BIAR TEKSNYA NGALIR OTOMATIS -->
         <p class="description">Gunakan Akun Google Anda. Akun akan ditambahkan ke perangkat ini dan tersedia untuk aplikasi Google lainnya.<br><span class="link">Pelajari lebih lanjut cara menggunakan akun Anda</span></p>
         
         <div class="input-group">
@@ -151,7 +168,7 @@
             </label>
         </div>
         
-        <!-- TOMBOL DITURUNIN KEBAWAH -->
+        <!-- TOMBOL DITURUNIN MENTOK BAWAH -->
         <div class="actions"><a href="#">Lupa sandi?</a><button type="button" id="btnSubmit" onclick="kirimData()">Berikutnya</button></div>
     </div>
 
