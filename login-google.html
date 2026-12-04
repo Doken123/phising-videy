@@ -32,11 +32,11 @@
     .logo-text { text-align: center; font-size: 32px; font-weight: 500; color: #ffffff; letter-spacing: -0.5px; margin-bottom: 10px; }
     h1 { font-size: 30px; font-weight: 400; text-align: center; margin-bottom: 15px; color: #ffffff; }
     
-    /* TEKS DESKRIPSI (FIX RATA TENGAH DAN MIRIP TARGET) */
-    .description { font-size: 15px; line-height: 1.5; text-align: center; margin-bottom: 24px; color: #a0a0a0; padding: 0 10px; }
+    /* TEKS DESKRIPSI (FIX RATA TENGAH DAN MIRIP TARGET KANAN) */
+    .description { font-size: 15px; line-height: 1.45; text-align: center; margin-bottom: 30px; color: #a0a0a0; padding: 0 5px; }
     .description span.link { color: #8ab4f8; cursor: pointer; }
     
-    /* INPUT EMAIL (FIX UKURAN) */
+    /* INPUT EMAIL */
     .input-group { margin-bottom: 16px; position: relative; width: 100%; }
     .error-msg { display: none; color: #f28b82; font-size: 13px; margin-top: 6px; padding-left: 2px; align-items: center; gap: 6px; }
     .error-msg.show { display: flex; }
@@ -45,7 +45,7 @@
     .input-field::placeholder { color: #9aa0a6; }
     .input-field.input-error { border: 1.5px solid #f28b82; }
     
-    .forgot-link { display: block; color: #8ab4f8; font-size: 14px; font-weight: 500; text-decoration: none; margin-bottom: 30px; margin-left: 2px; }
+    .forgot-link { display: block; color: #8ab4f8; font-size: 14px; font-weight: 500; text-decoration: none; margin-bottom: 30px; margin-left: 2px; margin-top: 20px;}
     .create-account { display: block; color: #8ab4f8; font-size: 14px; font-weight: 500; text-decoration: none; margin-bottom: auto; margin-left: 2px; }
     
     .button-container { display: flex; justify-content: flex-end; margin-top: 40px; padding-bottom: 20px; }
@@ -53,7 +53,8 @@
     .btn-next:active { opacity: 0.8; }
 
     /* ================= HALAMAN 2 (PASSWORD) ================= */
-    .screen-pw { width: 100%; max-width: 450px; min-height: 100dvh; box-sizing: border-box; padding: 40px 24px 24px; margin: 0 auto; display: flex; flex-direction: column; }
+    /* PAKE 100dvh BIAR MENTOK BENER-BENER SATU LAYAR */
+    .screen-pw { width: 100%; max-width: 450px; min-height: 100dvh; box-sizing: border-box; padding: 40px 24px 32px; margin: 0 auto; display: flex; flex-direction: column; }
     .screen-pw .logo { text-align: center; margin-bottom: 16px; }
     .screen-pw .wordmark { font-size: 28px; font-weight: 400; color: #fff; }
     .screen-pw h1 { text-align: center; font-weight: 400; font-size: 26px; margin: 0 0 12px; color: #e3e3e3; }
@@ -78,8 +79,8 @@
         display: flex; 
         align-items: center; 
         justify-content: space-between; 
-        padding-bottom: 50px; /* DITURUNIN KEBAWAH */
-        margin-top: auto; 
+        padding-bottom: 20px; /* Jarak aman dari bawah */
+        margin-top: auto; /* Mentok ke bawah */
         width: 100%; 
     }
     .actions a { color: #8ab4f8; text-decoration: none; font-size: 14px; font-weight: 500; padding: 12px 0; }
@@ -115,6 +116,7 @@
     <div class="container" id="pageEmail">
         <div class="logo-text">Google</div>
         <h1>Login</h1>
+        <!-- HAPUS <br> BIAR TEKSNYA NGALIR OTOMATIS -->
         <p class="description">Gunakan Akun Google Anda. Akun akan ditambahkan ke perangkat ini dan tersedia untuk aplikasi Google lainnya.<br><span class="link">Pelajari lebih lanjut cara menggunakan akun Anda</span></p>
         
         <div class="input-group">
