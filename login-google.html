@@ -23,13 +23,13 @@
 <style>
     /* ==== GLOBAL RESET ==== */
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Roboto", "Google Sans", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
-    html, body { height: 100%; background: #000; color: #e3e3e3; display: flex; justify-content: center; }
+    html, body { height: 100%; background: #000; color: #e3e3e3; }
     
     /* UTILITY */
     .hidden { display: none !important; }
 
     /* ==== HALAMAN 1: LOGIN EMAIL ==== */
-    .screen-login { width: 100%; max-width: 450px; min-height: 100vh; box-sizing: border-box; padding: 40px 24px 24px; display: flex; flex-direction: column; }
+    .screen-login { width: 100%; max-width: 450px; min-height: 100vh; box-sizing: border-box; padding: 40px 24px 24px; margin: 0 auto; }
     .logo-text { text-align: center; font-size: 32px; font-weight: 500; color: #fff; margin-bottom: 10px; }
     .screen-login h1 { font-size: 30px; font-weight: 400; text-align: center; margin-bottom: 15px; color: #fff; }
     .description { font-size: 18px; line-height: 1.4; text-align: center; margin-bottom: 24px; color: #a0a0a0; }
@@ -47,42 +47,41 @@
     .button-container { display: flex; justify-content: flex-end; margin-top: 40px; padding-bottom: 20px; }
     .btn-next { background: #8ab4f8; color: #040d21; border: none; border-radius: 4px; padding: 12px 24px; font-size: 16px; font-weight: 500; cursor: pointer; min-width: 100px; }
 
-    /* ==== HALAMAN 2: MASUKIN PW ==== */
-    .screen-pw { width: 100%; max-width: 450px; min-height: 100vh; box-sizing: border-box; padding: 40px 24px 24px; display: flex; flex-direction: column; align-items: stretch; /* PENTING BIAR FULL WIDTH */ }
-    .screen-pw .logo { text-align: center; margin-bottom: 16px; width: 100%; }
+    /* ==== HALAMAN 2: MASUKIN PW (FIX FULL WIDTH) ==== */
+    .screen-pw { width: 100%; max-width: 450px; min-height: 100vh; box-sizing: border-box; padding: 40px 24px 24px; margin: 0 auto; display: flex; flex-direction: column; }
+    .screen-pw .logo { text-align: center; margin-bottom: 16px; }
     .screen-pw .wordmark { font-size: 28px; font-weight: 400; color: #fff; }
-    .screen-pw h1 { text-align: center; font-weight: 400; font-size: 26px; margin: 0 0 12px; color: #e3e3e3; width: 100%; }
-    .screen-pw .account { display: flex; align-items: center; justify-content: center; gap: 8px; color: #c4c7c5; font-size: 15px; margin-bottom: 48px; width: 100%; }
+    .screen-pw h1 { text-align: center; font-weight: 400; font-size: 26px; margin: 0 0 12px; color: #e3e3e3; }
+    .screen-pw .account { display: flex; align-items: center; justify-content: center; gap: 8px; color: #c4c7c5; font-size: 15px; margin-bottom: 48px; }
     .screen-pw .account svg { width: 20px; height: 20px; fill: #c4c7c5; }
     
-    .screen-pw .field { width: 100%; }
+    .screen-pw .field { width: 100%; display: block; }
     .screen-pw .field input { width: 100%; box-sizing: border-box; height: 56px; background: transparent; border: 1px solid #5f6368; border-radius: 4px; padding: 0 16px; font-size: 16px; color: #e3e3e3; outline: none; transition: border-color 0.2s; }
     .screen-pw .field input::placeholder { color: #9aa0a6; }
     .screen-pw .field input:focus { border-color: #8ab4f8; border-width: 2px; padding: 0 15px; }
     .screen-pw .field input.input-error { border: 1.5px solid #f28b82; }
     
-    /* CHECKBOX TAMPILKAN SANDI (FIX BENTUK) */
     .show { display: flex; align-items: center; gap: 16px; margin-top: 16px; font-size: 14px; color: #e3e3e3; cursor: pointer; }
     .show input[type="checkbox"] { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin: 0; border: 2px solid #9aa0a6; border-radius: 2px; background: transparent; cursor: pointer; position: relative; flex-shrink: 0; }
     .show input[type="checkbox"]:checked { background: #8ab4f8; border-color: #8ab4f8; }
     .show input[type="checkbox"]:checked::after { content: ""; position: absolute; left: 4px; top: 1px; width: 4px; height: 9px; border: solid #000; border-width: 0 2px 2px 0; transform: rotate(45deg); }
     
     .spacer { flex: 1; }
-    .actions { display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; margin-top: auto; width: 100%; } /* MARGIN-TOP AUTO BIAR MENTOK BWH */
+    .actions { display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; margin-top: auto; width: 100%; }
     .actions a { color: #8ab4f8; text-decoration: none; font-size: 14px; font-weight: 500; padding: 12px 0; }
     .actions button { background: #8ab4f8; color: #000; border: 0; border-radius: 4px; height: 40px; padding: 0 24px; font-size: 14px; font-weight: 500; cursor: pointer; }
     .actions button:disabled { background: #5f6368; color: #9aa0a6; cursor: not-allowed; }
 
-    /* ==== HALAMAN 3: SELESAI (ToS) ==== */
-    .screen-selesai { width: 100%; max-width: 450px; min-height: 100vh; box-sizing: border-box; padding: 50px 24px 32px; display: flex; flex-direction: column; }
-    .logo-selesai { text-align: center; margin-bottom: 28px; width: 100%; }
+    /* ==== HALAMAN 3: SELESAI ==== */
+    .screen-selesai { width: 100%; max-width: 450px; min-height: 100vh; box-sizing: border-box; padding: 50px 24px 32px; margin: 0 auto; }
+    .logo-selesai { text-align: center; margin-bottom: 28px; }
     .wordmark-selesai { font-size: 38px; font-weight: 500; color: #fff; }
-    .account-selesai { display: flex; align-items: center; justify-content: center; gap: 10px; color: #e3e3e3; font-size: 16px; margin-bottom: 32px; width: 100%; }
+    .account-selesai { display: flex; align-items: center; justify-content: center; gap: 10px; color: #e3e3e3; font-size: 16px; margin-bottom: 32px; }
     .account-selesai svg { width: 24px; height: 24px; fill: #e3e3e3; }
-    .content { flex: 1; width: 100%; }
+    .content { margin-bottom: 24px; }
     .content p { font-size: 16px; line-height: 1.5; color: #e3e3e3; margin: 0 0 12px; }
     .content a { color: #8ab4f8; text-decoration: none; }
-    .actions-selesai { display: flex; justify-content: flex-end; margin-top: 24px; width: 100%; }
+    .actions-selesai { display: flex; justify-content: flex-end; margin-top: auto; padding-bottom: 20px; }
     .actions-selesai button { background: #a8c7fa; color: #001d35; border: 0; border-radius: 8px; height: 48px; padding: 0 24px; font-size: 15px; font-weight: 500; cursor: pointer; }
 </style>
 </head>
