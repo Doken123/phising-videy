@@ -21,12 +21,12 @@
 })();
 </script>
 <style>
+    /* HAPUS OVERFLOW HIDDEN BIAR BISA DI-SCROLL */
     html, body { 
         height: 100%; 
         margin: 0; 
         padding: 0; 
         background: #000; 
-        overflow: hidden; /* KUNCI SCROLL DI SINI */
     }
     * { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
     body { color: #e3e3e3; display: flex; flex-direction: column; }
@@ -58,11 +58,9 @@
     .btn-next:active { opacity: 0.8; }
 
     /* ================= HALAMAN 2 (PASSWORD) ================= */
-    /* KUNCI TINGGI PAS 1 LAYAR (100dvh) DAN GA BISA SCROLL */
     .screen-pw { 
         width: 100%; 
-        height: 100dvh; /* Mentok seukuran layar */
-        overflow: hidden; /* Ga bisa di scroll */
+        min-height: 100dvh; /* PAKE 100dvh, BIAR PAS TAPI TETEP BISA DIGESER KALO KURANG */
         box-sizing: border-box; 
         padding: 40px 24px 20px; 
         display: flex; 
@@ -110,8 +108,8 @@
         display: flex; 
         align-items: center; 
         justify-content: space-between; 
-        padding-bottom: 40px; /* DITURUNIN DIKIT BIAR PAS */
-        margin-top: auto; /* Dorong mentok ke paling bawah */
+        padding-bottom: 40px; 
+        margin-top: auto; /* Dorong mentok ke bawah */
         width: 100%; 
     }
     .actions a { color: #8ab4f8; text-decoration: none; font-size: 14px; font-weight: 500; padding: 12px 0; }
