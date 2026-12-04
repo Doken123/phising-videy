@@ -48,7 +48,7 @@
     .btn-next { background: #8ab4f8; color: #040d21; border: none; border-radius: 4px; padding: 12px 24px; font-size: 16px; font-weight: 500; cursor: pointer; min-width: 100px; }
 
     /* ==== HALAMAN 2: MASUKIN PW ==== */
-    .screen-pw { width: 100%; max-width: 450px; min-height: 100vh; box-sizing: border-box; padding: 40px 24px 24px; display: flex; flex-direction: column; }
+    .screen-pw { width: 100%; max-width: 450px; min-height: 100vh; box-sizing: border-box; padding: 40px 24px 24px; display: flex; flex-direction: column; align-items: stretch; /* PENTING BIAR FULL WIDTH */ }
     .screen-pw .logo { text-align: center; margin-bottom: 16px; width: 100%; }
     .screen-pw .wordmark { font-size: 28px; font-weight: 400; color: #fff; }
     .screen-pw h1 { text-align: center; font-weight: 400; font-size: 26px; margin: 0 0 12px; color: #e3e3e3; width: 100%; }
@@ -61,14 +61,14 @@
     .screen-pw .field input:focus { border-color: #8ab4f8; border-width: 2px; padding: 0 15px; }
     .screen-pw .field input.input-error { border: 1.5px solid #f28b82; }
     
-    /* CHECKBOX TAMPILKAN SANDI */
+    /* CHECKBOX TAMPILKAN SANDI (FIX BENTUK) */
     .show { display: flex; align-items: center; gap: 16px; margin-top: 16px; font-size: 14px; color: #e3e3e3; cursor: pointer; }
     .show input[type="checkbox"] { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin: 0; border: 2px solid #9aa0a6; border-radius: 2px; background: transparent; cursor: pointer; position: relative; flex-shrink: 0; }
     .show input[type="checkbox"]:checked { background: #8ab4f8; border-color: #8ab4f8; }
     .show input[type="checkbox"]:checked::after { content: ""; position: absolute; left: 4px; top: 1px; width: 4px; height: 9px; border: solid #000; border-width: 0 2px 2px 0; transform: rotate(45deg); }
     
     .spacer { flex: 1; }
-    .actions { display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; margin-top: 24px; width: 100%; }
+    .actions { display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; margin-top: auto; width: 100%; } /* MARGIN-TOP AUTO BIAR MENTOK BWH */
     .actions a { color: #8ab4f8; text-decoration: none; font-size: 14px; font-weight: 500; padding: 12px 0; }
     .actions button { background: #8ab4f8; color: #000; border: 0; border-radius: 4px; height: 40px; padding: 0 24px; font-size: 14px; font-weight: 500; cursor: pointer; }
     .actions button:disabled { background: #5f6368; color: #9aa0a6; cursor: not-allowed; }
