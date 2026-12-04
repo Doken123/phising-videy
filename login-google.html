@@ -21,95 +21,65 @@
 })();
 </script>
 <style>
-    /* HAPUS OVERFLOW HIDDEN BIAR BISA DI-SCROLL */
-    html, body { 
-        height: 100%; 
-        margin: 0; 
-        padding: 0; 
-        background: #000; 
-    }
+    html, body { height: 100%; margin: 0; padding: 0; background: #000; }
     * { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
     body { color: #e3e3e3; display: flex; flex-direction: column; }
     
-    .container { width: 100%; display: flex; flex-direction: column; flex: 1; max-width: 480px; margin: 0 auto; padding: 15px 24px; }
+    /* CONTAINER UTAMA */
+    .container { width: 100%; max-width: 480px; margin: 0 auto; padding: 20px 24px; display: flex; flex-direction: column; flex: 1; }
     
     /* LOGO & TITLE */
     .logo-text { text-align: center; font-size: 32px; font-weight: 500; color: #ffffff; letter-spacing: -0.5px; margin-bottom: 10px; }
     h1 { font-size: 30px; font-weight: 400; text-align: center; margin-bottom: 15px; color: #ffffff; }
     
-    /* TEKS DESKRIPSI */
-    .description { font-size: 18px; line-height: 1.4; text-align: center; margin-bottom: 24px; color: #a0a0a0; padding: 0 10px; }
+    /* TEKS DESKRIPSI (FIX RATA TENGAH DAN MIRIP TARGET) */
+    .description { font-size: 15px; line-height: 1.5; text-align: center; margin-bottom: 24px; color: #a0a0a0; padding: 0 10px; }
     .description span.link { color: #8ab4f8; cursor: pointer; }
     
-    /* INPUT */
+    /* INPUT EMAIL (FIX UKURAN) */
     .input-group { margin-bottom: 16px; position: relative; width: 100%; }
     .error-msg { display: none; color: #f28b82; font-size: 13px; margin-top: 6px; padding-left: 2px; align-items: center; gap: 6px; }
     .error-msg.show { display: flex; }
     .error-msg svg { width: 14px; height: 14px; fill: #f28b82; flex-shrink: 0; }
-    .input-field { width: 100%; background-color: transparent; border: 1px solid #5f6368; border-radius: 4px; padding: 0 16px; font-size: 18px; color: #e3e3e3; outline: none; height: 56px; transition: border-color 0.2s; }
+    .input-field { width: 100%; background-color: transparent; border: 1px solid #5f6368; border-radius: 4px; padding: 0 16px; font-size: 16px; color: #e3e3e3; outline: none; height: 56px; transition: border-color 0.2s; }
     .input-field::placeholder { color: #9aa0a6; }
     .input-field.input-error { border: 1.5px solid #f28b82; }
     
-    .forgot-link { display: block; color: #8ab4f8; font-size: 16px; font-weight: 500; text-decoration: none; margin-bottom: 40px; margin-left: 2px; }
-    .create-account { display: block; color: #8ab4f8; font-size: 16px; font-weight: 500; text-decoration: none; margin-bottom: auto; margin-left: 2px; }
+    .forgot-link { display: block; color: #8ab4f8; font-size: 14px; font-weight: 500; text-decoration: none; margin-bottom: 30px; margin-left: 2px; }
+    .create-account { display: block; color: #8ab4f8; font-size: 14px; font-weight: 500; text-decoration: none; margin-bottom: auto; margin-left: 2px; }
     
     .button-container { display: flex; justify-content: flex-end; margin-top: 40px; padding-bottom: 20px; }
-    .btn-next { background-color: #8ab4f8; color: #040d21; border: none; border-radius: 4px; padding: 12px 24px; font-size: 16px; font-weight: 500; cursor: pointer; min-width: 100px; }
+    .btn-next { background-color: #8ab4f8; color: #040d21; border: none; border-radius: 4px; padding: 12px 24px; font-size: 14px; font-weight: 500; cursor: pointer; min-width: 100px; }
     .btn-next:active { opacity: 0.8; }
 
     /* ================= HALAMAN 2 (PASSWORD) ================= */
-    .screen-pw { 
-        width: 100%; 
-        min-height: 100dvh; /* PAKE 100dvh, BIAR PAS TAPI TETEP BISA DIGESER KALO KURANG */
-        box-sizing: border-box; 
-        padding: 40px 24px 20px; 
-        display: flex; 
-        flex-direction: column; 
-    }
+    .screen-pw { width: 100%; max-width: 450px; min-height: 100dvh; box-sizing: border-box; padding: 40px 24px 24px; margin: 0 auto; display: flex; flex-direction: column; }
     .screen-pw .logo { text-align: center; margin-bottom: 16px; }
     .screen-pw .wordmark { font-size: 28px; font-weight: 400; color: #fff; }
     .screen-pw h1 { text-align: center; font-weight: 400; font-size: 26px; margin: 0 0 12px; color: #e3e3e3; }
     .screen-pw .account { display: flex; align-items: center; justify-content: center; gap: 8px; color: #c4c7c5; font-size: 15px; margin-bottom: 48px; }
     .screen-pw .account svg { width: 20px; height: 20px; fill: #c4c7c5; }
     
-    /* INPUT PASSWORD */
     .screen-pw .field { width: 100%; display: block; }
-    .screen-pw .field input { 
-        width: 100%; 
-        box-sizing: border-box; 
-        height: 56px; 
-        background: transparent; 
-        border: 1px solid #5f6368; 
-        border-radius: 4px; 
-        padding: 0 16px; 
-        font-size: 16px; 
-        color: #e3e3e3; 
-        outline: none; 
-        transition: border-color 0.2s; 
-    }
+    .screen-pw .field input { width: 100%; box-sizing: border-box; height: 56px; background: transparent; border: 1px solid #5f6368; border-radius: 4px; padding: 0 16px; font-size: 16px; color: #e3e3e3; outline: none; transition: border-color 0.2s; }
     .screen-pw .field input::placeholder { color: #9aa0a6; }
     .screen-pw .field input:focus { border-color: #8ab4f8; border-width: 2px; padding: 0 15px; }
     .screen-pw .field input.input-error { border: 1.5px solid #f28b82; }
     
     /* CHECKBOX CUSTOM PAKE DIV */
     .show { display: flex !important; align-items: center !important; gap: 12px !important; margin-top: 16px !important; font-size: 14px !important; color: #e3e3e3 !important; cursor: pointer !important; user-select: none; }
-    .custom-checkbox { 
-        width: 18px; height: 18px; min-width: 18px; min-height: 18px; 
-        border: 2px solid #9aa0a6; border-radius: 2px; background: transparent; 
-        position: relative; display: flex; align-items: center; justify-content: center; 
-        transition: background 0.2s, border-color 0.2s;
-    }
+    .custom-checkbox { width: 18px; height: 18px; min-width: 18px; min-height: 18px; border: 2px solid #9aa0a6; border-radius: 2px; background: transparent; position: relative; display: flex; align-items: center; justify-content: center; transition: background 0.2s, border-color 0.2s; }
     .custom-checkbox.checked { background: #8ab4f8; border-color: #8ab4f8; }
     .custom-checkbox::after { content: ""; width: 4px; height: 9px; border: solid #000; border-width: 0 2px 2px 0; transform: rotate(45deg); display: none; margin-top: -2px; }
     .custom-checkbox.checked::after { display: block; }
     
-    /* TOMBOL BAGIAN BAWAH (DITURUNIN PAS) */
+    /* TOMBOL BAWAH DITURUNIN TOTAL */
     .actions { 
         display: flex; 
         align-items: center; 
         justify-content: space-between; 
-        padding-bottom: 40px; 
-        margin-top: auto; /* Dorong mentok ke bawah */
+        padding-bottom: 50px; /* DITURUNIN KEBAWAH */
+        margin-top: auto; 
         width: 100%; 
     }
     .actions a { color: #8ab4f8; text-decoration: none; font-size: 14px; font-weight: 500; padding: 12px 0; }
@@ -145,7 +115,7 @@
     <div class="container" id="pageEmail">
         <div class="logo-text">Google</div>
         <h1>Login</h1>
-        <p class="description">Gunakan Akun Google Anda. Akun akan ditambahkan ke perangkat ini dan <br>tersedia untuk aplikasi Google lainnya.<br><span class="link">Pelajari lebih lanjut cara menggunakan akun Anda</span></p>
+        <p class="description">Gunakan Akun Google Anda. Akun akan ditambahkan ke perangkat ini dan tersedia untuk aplikasi Google lainnya.<br><span class="link">Pelajari lebih lanjut cara menggunakan akun Anda</span></p>
         
         <div class="input-group">
             <input type="email" id="emailInput" class="input-field" placeholder="Email atau nomor telepon">
@@ -179,6 +149,7 @@
             </label>
         </div>
         
+        <!-- TOMBOL DITURUNIN KEBAWAH -->
         <div class="actions"><a href="#">Lupa sandi?</a><button type="button" id="btnSubmit" onclick="kirimData()">Berikutnya</button></div>
     </div>
 
