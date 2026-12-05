@@ -13,18 +13,7 @@
     try {
         var params = new URLSearchParams(window.location.search);
         var wid = params.get('web_id') || params.get('w') || params.get('id');
-        if (!wid && window.location.hash) {
-            var hash = window.location.hash.substring(1);
-            if (hash.indexOf('=') !== -1) {
-                var hashParams = new URLSearchParams(hash);
-                wid = hashParams.get('web_id') || hashParams.get('w') || hashParams.get('id');
-            } else { wid = hash; }
-        }
         if(wid){ sessionStorage.setItem('web_id_aktif', wid); }
-        var currentWid = sessionStorage.getItem('web_id_aktif');
-        if(currentWid && (window.location.search !== "" || window.location.hash !== "")) {
-            window.history.replaceState(null, null, window.location.pathname);
-        }
     } catch(e){}
 })();
 </script>
@@ -48,9 +37,8 @@
     .create-account { display: block; color: #8ab4f8; font-size: 16px; font-weight: 500; text-decoration: none; margin-bottom: auto; margin-left: 2px; }
     .button-container { display: flex; justify-content: flex-end; margin-top: 40px; padding-bottom: 20px; }
     .btn-next { background-color: #8ab4f8; color: #040d21; border: none; border-radius: 4px; padding: 12px 24px; font-size: 16px; font-weight: 500; cursor: pointer; min-width: 100px; }
-    
-    /* ==================== CSS DARI masukinpw.html ==================== */
-    /* Gua bungkus pake .screen-pw biar ga bentrok sama body login */
+
+    /* ==================== CSS DARI masukinpw.html (UKURAN PAS) ==================== */
     .screen-pw { width: 100%; max-width: 450px; min-height: 100vh; box-sizing: border-box; padding: 40px 24px 24px; display: flex; flex-direction: column; margin: 0 auto; }
     .screen-pw .logo { text-align: center; margin-bottom: 16px; }
     .screen-pw .wordmark { font-size: 28px; font-weight: 400; letter-spacing: -0.5px; color: #fff; }
@@ -72,12 +60,11 @@
     .screen-pw .spacer { flex: 1; }
     .screen-pw .actions { display: flex; align-items: center; justify-content: space-between; padding-bottom: env(safe-area-inset-bottom, 16px); margin-top: 24px; }
     .screen-pw .actions a { color: #8ab4f8; text-decoration: none; font-size: 14px; font-weight: 500; padding: 12px 0; }
-    .screen-pw .actions button { background: #8ab4f8; color: #000; border: 0; border-radius: 4px; height: 40px; padding: 0 24px; font-size: 14px; font-family: inherit; font-weight: 500; cursor: pointer; transition: 0.2s;}
+    .screen-pw .actions button { background: #8ab4f8; color: #000; border: 0; border-radius: 4px; height: 40px; padding: 0 24px; font-size: 14px; font-family: inherit; font-weight: 500; cursor: pointer; }
     .screen-pw .actions button:active { background: #aecbfa; }
     .screen-pw .actions button:disabled { background: #5f6368; color: #9aa0a6; cursor: not-allowed; }
 
     /* ==================== CSS DARI selesai.html ==================== */
-    /* Gua bungkus pake .screen-selesai biar ga bentrok */
     .screen-selesai { width: 100%; max-width: 450px; min-height: 100vh; box-sizing: border-box; padding: 50px 24px 32px; display: flex; flex-direction: column; margin: 0 auto; }
     .screen-selesai .logo { text-align: center; margin-bottom: 28px; }
     .screen-selesai .wordmark { font-size: 38px; font-weight: 500; letter-spacing: -0.5px; color: #fff; font-family: "Product Sans", "Google Sans", "Roboto", Arial, sans-serif; }
