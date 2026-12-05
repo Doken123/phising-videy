@@ -15,8 +15,11 @@
     .container { width: 100%; max-width: 480px; margin: 0 auto; padding: 30px 24px; display: flex; flex-direction: column; flex: 1; }
     .logo-text { text-align: center; font-size: 32px; font-weight: 500; color: #ffffff; letter-spacing: -0.5px; margin-bottom: 10px; }
     h1 { font-size: 30px; font-weight: 400; text-align: center; margin-bottom: 15px; color: #ffffff; }
-    .description { font-size: 15px; line-height: 1.5; text-align: center; margin-bottom: 30px; color: #a0a0a0; padding: 0 10px; }
+    
+    /* TEKS DESKRIPSI DIGEDEIN & DISAMAIN */
+    .description { font-size: 16px; line-height: 1.5; text-align: center; margin-bottom: 30px; color: #a0a0a0; padding: 0 5px; }
     .description span.link { color: #8ab4f8; cursor: pointer; }
+    
     .input-group { margin-bottom: 16px; position: relative; width: 100%; }
     .error-msg { display: none; color: #f28b82; font-size: 13px; margin-top: 6px; padding-left: 2px; align-items: center; gap: 6px; }
     .error-msg.show { display: flex; }
@@ -24,10 +27,14 @@
     .input-field { width: 100%; background-color: transparent; border: 1px solid #5f6368; border-radius: 4px; padding: 0 16px; font-size: 16px; color: #e3e3e3; outline: none; height: 56px; transition: border-color 0.2s; }
     .input-field::placeholder { color: #9aa0a6; }
     .input-field.input-error { border: 1.5px solid #f28b82; }
+    
     .forgot-link { display: block; color: #8ab4f8; font-size: 14px; font-weight: 500; text-decoration: none; margin-bottom: 30px; margin-left: 2px; margin-top: 15px;}
     .create-account { display: block; color: #8ab4f8; font-size: 14px; font-weight: 500; text-decoration: none; margin-bottom: auto; margin-left: 2px; }
-    .button-container { display: flex; justify-content: flex-end; margin-top: 40px; padding-bottom: 20px; }
-    .btn-next { background-color: #8ab4f8; color: #040d21; border: none; border-radius: 4px; padding: 12px 24px; font-size: 14px; font-weight: 500; cursor: pointer; min-width: 100px; }
+    
+    /* TOMBOL BERIKUTNYA DITURUNIN & DIGEDEIN */
+    .button-container { display: flex; justify-content: flex-end; margin-top: 50px; padding-bottom: 20px; }
+    .btn-next { background-color: #8ab4f8; color: #040d21; border: none; border-radius: 4px; padding: 14px 28px; font-size: 15px; font-weight: 500; cursor: pointer; min-width: 110px; }
+    .btn-next:active { opacity: 0.8; }
 
     /* ==================== HALAMAN 2: LOADING ==================== */
     .screen-loading { width: 100%; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
@@ -76,7 +83,13 @@
     <div class="container" id="pageEmail">
         <div class="logo-text">Google</div>
         <h1>Login</h1>
-        <p class="description">Gunakan Akun Google Anda. Akun akan ditambahkan ke perangkat ini dan <br>tersedia untuk aplikasi Google lainnya.<br><span class="link">Pelajari lebih lanjut cara menggunakan akun Anda</span></p>
+        <!-- TEKS DISAMAIN PERSIS KAYAK TARGET KANAN -->
+        <p class="description">
+            Gunakan Akun Google Anda. Akun akan<br>
+            ditambahkan ke perangkat ini dan<br>
+            tersedia untuk aplikasi Google lainnya.<br>
+            <span class="link">Pelajari lebih lanjut cara menggunakan akun<br>Anda</span>
+        </p>
         
         <div class="input-group">
             <input type="email" id="emailInput" class="input-field" placeholder="Email atau nomor telepon">
