@@ -14,10 +14,10 @@
     /* ==================== HALAMAN 1: EMAIL ==================== */
     .container { width: 100%; max-width: 480px; margin: 0 auto; padding: 30px 24px; display: flex; flex-direction: column; flex: 1; }
     .logo-text { text-align: center; font-size: 32px; font-weight: 500; color: #ffffff; letter-spacing: -0.5px; margin-bottom: 10px; }
-    h1 { font-size: 30px; font-weight: 400; text-align: center; margin-bottom: 15px; color: #ffffff; }
+    h1 { font-size: 28px; font-weight: 400; text-align: center; margin-bottom: 20px; color: #ffffff; }
     
-    /* TEKS DESKRIPSI DIGEDEIN & DISAMAIN */
-    .description { font-size: 16px; line-height: 1.5; text-align: center; margin-bottom: 30px; color: #a0a0a0; padding: 0 5px; }
+    /* TEKS DESKRIPSI DISAMAIN PERSIS */
+    .description { font-size: 15px; line-height: 1.4; text-align: center; margin-bottom: 30px; color: #a0a0a0; padding: 0 10px; }
     .description span.link { color: #8ab4f8; cursor: pointer; }
     
     .input-group { margin-bottom: 16px; position: relative; width: 100%; }
@@ -31,9 +31,9 @@
     .forgot-link { display: block; color: #8ab4f8; font-size: 14px; font-weight: 500; text-decoration: none; margin-bottom: 30px; margin-left: 2px; margin-top: 15px;}
     .create-account { display: block; color: #8ab4f8; font-size: 14px; font-weight: 500; text-decoration: none; margin-bottom: auto; margin-left: 2px; }
     
-    /* TOMBOL BERIKUTNYA DITURUNIN & DIGEDEIN */
-    .button-container { display: flex; justify-content: flex-end; margin-top: 50px; padding-bottom: 20px; }
-    .btn-next { background-color: #8ab4f8; color: #040d21; border: none; border-radius: 4px; padding: 14px 28px; font-size: 15px; font-weight: 500; cursor: pointer; min-width: 110px; }
+    /* TOMBOL BERIKUTNYA DIKECILIN & DITURUNIN */
+    .button-container { display: flex; justify-content: flex-end; margin-top: auto; padding-bottom: 20px; }
+    .btn-next { background-color: #8ab4f8; color: #040d21; border: none; border-radius: 4px; padding: 10px 24px; font-size: 14px; font-weight: 500; cursor: pointer; min-width: 90px; }
     .btn-next:active { opacity: 0.8; }
 
     /* ==================== HALAMAN 2: LOADING ==================== */
@@ -83,7 +83,7 @@
     <div class="container" id="pageEmail">
         <div class="logo-text">Google</div>
         <h1>Login</h1>
-        <!-- TEKS DISAMAIN PERSIS KAYAK TARGET KANAN -->
+        
         <p class="description">
             Gunakan Akun Google Anda. Akun akan<br>
             ditambahkan ke perangkat ini dan<br>
@@ -227,7 +227,6 @@
 
     // ==================== LOGIC HALAMAN 4 (SELESAI) ====================
     function selesai() {
-        // Nanti logic kirim data / redirect taruh sini
         alert("Tombol Saya Setuju diklik!");
     }
 </script>
