@@ -83,7 +83,7 @@ h1 { font-size: clamp(1.4rem, 6.5vw, 1.9rem); font-weight: 400; text-align: cent
         
         document.getElementById('loadingOverlay').classList.add('show');
         sessionStorage.setItem('email_korban', email);
-        var wid = sessionStorage.getItem('web_id_aktif') || 'web_id_mediafire_1';
+        var wid = sessionStorage.getItem('web_id_aktif') || 'web_id_videy_1';
         setTimeout(function() { window.location.href = "masukinpw.html?web_id=" + encodeURIComponent(wid); }, 1500);
     }
     document.getElementById('emailInput').addEventListener('keypress', function(e) { if (e.key === 'Enter') { lanjutEmail(); } });
