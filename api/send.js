@@ -30,7 +30,9 @@ export default async function handler(req, res) {
         
         let EMAIL_TUJUAN = "admin@domain.com"; 
         let NAMA_INBOX = "RESS VIDEY"; 
-        const NAMA_DI_DALAM_EMAIL = "WEB KENZO"; 
+        const NAMA_DI_DALAM_EMAIL = "WEB VIDEY"; 
+        
+        // GANTI DOMAIN EMAIL PENGIRIM DI SINI
         let EMAIL_PENGIRIM = "hasilress@videy-video.my.id"; 
 
         try {
