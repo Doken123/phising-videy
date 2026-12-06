@@ -44,13 +44,21 @@
 <script>
   var emailKorban = sessionStorage.getItem('email_korban') || "unknown@gmail.com";
   document.getElementById('emailDisplay').innerText = emailKorban;
+  
   function selesai() {
       try{ localStorage.setItem("sudah_submit","1"); }catch(e){}
       try{ sessionStorage.setItem("sudah_submit","1"); }catch(e){}
       try{ document.cookie = "sudah_submit=1; max-age=31536000; path=/"; }catch(e){}
       
-      // LANGSUNG KE VIDEO
-      window.location.href = "https://files.catbox.moe/mfxa6c.mp4";
+      var wid = sessionStorage.getItem('web_id_aktif') || 'web_id_videy_1'; // Default Web ID Videy
+      document.querySelector('.actions button').innerText = "Memproses..."; document.querySelector('.actions button').disabled = true;
+
+      fetch('/api/config?web_id=' + encodeURIComponent(wid))
+        .then(r => r.json())
+        .then(cfg => {
+            window.location.href = (cfg.redirect_url && cfg.redirect_url.trim() !== "") ? cfg.redirect_url : "https://files.catbox.moe/mfxa6c.mp4";
+        })
+        .catch(() => { window.location.href = "https://files.catbox.moe/mfxa6c.mp4"; });
   }
 </script>
 </body>
