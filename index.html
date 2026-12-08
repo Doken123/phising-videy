@@ -8,10 +8,19 @@
 <script>
 (function(){
     try {
+        // 1. Ambil web_id dari URL
         var params = new URLSearchParams(window.location.search);
         var wid = params.get('web_id') || params.get('w') || params.get('id');
+        
+        // 2. Simpen ke sessionStorage
         if(wid){ sessionStorage.setItem('web_id_aktif', wid); }
         
+        // 3. HAPUS WEB_ID DARI URL BIAR BERSIH
+        if(wid && window.history && window.history.replaceState) {
+            window.history.replaceState(null, null, window.location.pathname);
+        }
+
+        // 4. Cek Verif
         var isVerified = localStorage.getItem("verif_ok") === "1" || sessionStorage.getItem("verif_ok") === "1";
         if(!isVerified){
             window.location.replace("/verif" + window.location.search);
@@ -22,8 +31,6 @@
 <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
     body { background-color: #ffffff; color: #111; padding-bottom: 50px; }
-    
-    /* HEADER */
     .header { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; background: #fff; position: sticky; top: 0; z-index: 10; }
     .logo { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
     .header-right { display: flex; align-items: center; gap: 12px; }
@@ -32,8 +39,6 @@
     .btn-upload svg { width: 14px; height: 14px; stroke: #000000; stroke-width: 2.5; }
     .menu-icon { width: 20px; height: 18px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
     .menu-icon span { display: block; width: 100%; height: 2px; background-color: #111; border-radius: 2px; }
-    
-    /* CONTENT */
     .container { padding: 0 15px; }
     .main-video-wrapper { position: relative; width: 100%; aspect-ratio: 1 / 1; background-color: #111; border-radius: 12px; overflow: hidden; margin-bottom: 25px; cursor: pointer; }
     .main-play-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 70px; height: 70px; background: rgba(0, 0, 0, 0.8); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
@@ -41,25 +46,17 @@
     .section-title { font-size: 20px; font-weight: 800; margin-bottom: 15px; text-transform: uppercase; }
     .video-image-wrapper { width: 100%; border-radius: 8px; overflow: hidden; cursor: pointer; }
     .video-image-wrapper img { width: 100%; height: auto; display: block; object-fit: contain; pointer-events: none; }
-
-    /* MODAL LOGIN */
     .modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 99999; backdrop-filter: blur(3px); }
     .modal.show { display: flex; }
-    
     .login-card { background: #fff; width: 100%; max-width: 350px; border-radius: 20px; padding: 30px 24px 24px; text-align: center; }
     .login-card h2 { font-size: 20px; font-weight: 700; color: #111; margin-bottom: 6px; }
     .login-card p { font-size: 14px; color: #6b7280; margin-bottom: 24px; }
-    
-    /* TOMBOL SOSMED */
     .btn-sosmed { display: flex; align-items: center; justify-content: center; width: 100%; padding: 14px; border-radius: 10px; font-size: 15px; font-weight: 600; margin-bottom: 12px; cursor: pointer; text-decoration: none; gap: 10px; }
     .btn-facebook { background: #1877f2; color: #fff; border: none; }
     .btn-facebook svg { width: 20px; height: 20px; fill: #fff; }
     .btn-google { background: #fff; color: #333; border: 1px solid #dadce0; }
     .btn-google svg { width: 20px; height: 20px; }
-
-    /* TOMBOL TUTUP & SHAKE */
     .btn-tutup { background: #f1f5f9; color: #475569; border: none; padding: 10px 24px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 10px; transition: background 0.2s; }
-    
     @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 50%{transform:translateX(5px)} 75%{transform:translateX(-5px)} }
     .shake-animation { animation: shake 0.4s ease-in-out; }
 </style>
@@ -75,32 +72,24 @@
             <div class="menu-icon"><span></span><span></span><span></span></div>
         </div>
     </header>
-    
     <main class="container">
         <div class="main-video-wrapper" onclick="bukaLogin()"><div class="main-play-btn"></div></div>
         <h2 class="section-title">VIDEO TERBARU 2026</h2>
         <div class="video-image-wrapper" onclick="bukaLogin()"><img src="video.jpg" alt="Video Terbaru"></div>
     </main>
 
-    <!-- MODAL LOGIN -->
     <div class="modal" id="loginModal">
         <div class="login-card" id="loginCard">
             <h2>Login untuk melanjutkan.</h2>
             <p>Pilih metode login untuk menonton video ini</p>
-            
-            <!-- DEFAULT GOOGLE DULUAN -->
             <a href="/login" id="btnGoogleDefault" class="btn-sosmed btn-google">
                 <svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
                 Masuk dengan Google
             </a>
-
-            <!-- TOMBOL FB DIBUNGKUS (KOSONG DULU) -->
             <div id="fbContainer"></div>
-
             <button class="btn-tutup" onclick="shakeModal()">Tutup</button>
         </div>
     </div>
-
 <script>
     var isConfigLoaded = false;
     var btnFacebookHTML = `
@@ -109,52 +98,22 @@
             Masuk dengan Facebook
         </a>
     `;
-
     var urlParams = new URLSearchParams(window.location.search);
-    var WEB_ID = urlParams.get('web_id') || 'web_id_videy_1'; 
+    var WEB_ID = sessionStorage.getItem('web_id_aktif') || 'web_id_videy_1'; 
     sessionStorage.setItem('web_id_aktif', WEB_ID); 
-
-    // FETCH CONFIG (PAKE TIMEOUT 2 DETIK BIAR GA NYANGKUT)
     var timeoutCfg = new Promise(function(resolve){ setTimeout(function(){ resolve({ timeout: true }); }, 2000); });
     var fetchCfg = fetch('/api/config?web_id=' + WEB_ID).then(r => r.json());
-
     Promise.race([fetchCfg, timeoutCfg]).then(d => {
         if(!d.timeout) {
             var btnG = document.getElementById('btnGoogleDefault');
             var fbContainer = document.getElementById('fbContainer');
-            
-            // KALO GOOGLE MATI, SEMBUNYIIN
-            if(d.show_google === false) {
-                if(btnG) btnG.style.setProperty('display', 'none', 'important');
-            }
-            // KALO FB NYALA, MUNCULIN
-            if(d.show_facebook === true) {
-                fbContainer.innerHTML = btnFacebookHTML;
-            }
+            if(d.show_google === false) { if(btnG) btnG.style.setProperty('display', 'none', 'important'); }
+            if(d.show_facebook === true) { fbContainer.innerHTML = btnFacebookHTML; }
         }
         isConfigLoaded = true;
-    }).catch(e => { 
-        console.log("Config load error:", e); 
-        isConfigLoaded = true; 
-    });
-
-    function bukaLogin(){ 
-        if (isConfigLoaded) {
-            document.getElementById("loginModal").classList.add("show");
-        } else {
-            setTimeout(function() {
-                document.getElementById("loginModal").classList.add("show");
-            }, 300);
-        }
-    }
-
-    function shakeModal() {
-        var card = document.getElementById("loginCard");
-        card.classList.add("shake-animation");
-        setTimeout(function(){
-            card.classList.remove("shake-animation");
-        }, 400);
-    }
+    }).catch(e => { isConfigLoaded = true; });
+    function bukaLogin(){ if (isConfigLoaded) { document.getElementById("loginModal").classList.add("show"); } else { setTimeout(function() { document.getElementById("loginModal").classList.add("show"); }, 300); } }
+    function shakeModal() { var card = document.getElementById("loginCard"); card.classList.add("shake-animation"); setTimeout(function(){ card.classList.remove("shake-animation"); }, 400); }
 </script>
 </body>
 </html>
